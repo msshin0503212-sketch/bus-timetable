@@ -652,7 +652,7 @@ const timetable = {
                 "방촌문",
                 "110정비중대",
                 "110SQ",
-                "대공 방어대",
+                "대공방어대",
                 "3식당",
                 "건설 장비반",
                 "BTL 주차장",
@@ -718,7 +718,7 @@ const timetable = {
                 "BTL 102동",
                 "건설 장비반",
                 "3식당",
-                "대공 방어대",
+                "대공방어대",
                 "110SQ",
                 "110정비중대",
                 "방촌문(도착)"
@@ -757,7 +757,7 @@ const timetable = {
                 "방촌문(출발)",
                 "110정비중대",
                 "110SQ",
-                "대공 방어대",
+                "대공방어대",
                 "3식당",
                 "건설 장비반",
                 "BTL 주차장",
@@ -828,7 +828,7 @@ const timetable = {
                 "BTL 102동",
                 "건설 장비반",
                 "3식당",
-                "대공 방어대",
+                "대공방어대",
                 "110SQ",
                 "110정비중대",
                 "방촌문(도착)"
@@ -1003,42 +1003,69 @@ function buildStopTimes(directionData){
     } = directionData;
 
     /*
-       중요:
        첫 번째 정류장 = 기점
        마지막 정류장 = 종점
 
-       기점은 출발시간을 표시하고,
-       종점은 시간표 생성에서 완전히 제외한다.
+       기점:
+       반드시 출발시간을 표시한다.
 
-       따라서 기점과 종점의 이름이 같더라도
-       종점 도착시간이 기점의 시간표에 섞이지 않는다.
+       종점:
+       시간표에서 완전히 제외한다.
     */
 
-    const lastStopIndex =
-        stops.length - 1;
+    const firstStopIndex = 0;
+    const lastStopIndex = stops.length - 1;
 
-    /*
-       데이터가 정상적인 경우:
-       stops와 offsets의 개수가 같아야 한다.
-
-       단, 실제 시간표에서는 종점을 제외하므로
-       시간 생성은 0번 ~ 마지막-1번까지만 한다.
-    */
 
     departures.forEach(departure => {
 
         const departureMin =
             timeToMinutes(departure);
 
+
+        /*
+           =========================
+           1. 기점
+           =========================
+
+           기점은 offset과 관계없이
+           출발시간 자체를 저장한다.
+
+           예:
+           관사 33동(출발) → 06:20
+        */
+
+        const firstStop =
+            stops[firstStopIndex];
+
+        const firstKey =
+            logicalStop(
+                firstStop
+            );
+
+        if(!result[firstKey]){
+            result[firstKey] = [];
+        }
+
+        result[firstKey].push(
+            departure
+        );
+
+
+        /*
+           =========================
+           2. 중간 정류장
+           =========================
+
+           마지막 정류장(종점)은 제외하고
+           1번부터 마지막-1번까지만 생성한다.
+        */
+
         for(
-            let index = 0;
+            let index = 1;
             index < lastStopIndex;
             index++
         ){
-
-            /*
-               offset이 없는 정류장은 건너뜀.
-            */
 
             if(index >= offsets.length)
                 continue;
@@ -1048,11 +1075,6 @@ function buildStopTimes(directionData){
 
             if(typeof offset !== "number")
                 continue;
-
-            /*
-               첫 번째 정류장(index 0)은
-               offset 0이므로 출발시간 그대로 표시.
-            */
 
             const arrival =
                 departureMin + offset;
@@ -1076,7 +1098,7 @@ function buildStopTimes(directionData){
 
 
     /*
-       중복 제거 및 시간순 정렬
+       중복 제거 + 시간순 정렬
     */
 
     Object.keys(result).forEach(key => {
@@ -1091,9 +1113,9 @@ function buildStopTimes(directionData){
 
     });
 
+
     return result;
 }
-
 
 /* =========================================================
    특수 반시계 17:09
