@@ -1,30 +1,25 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-
 <meta charset="UTF-8">
 
 <meta name="viewport"
-      content="width=device-width,
-               initial-scale=1,
-               maximum-scale=1,
-               user-scalable=no">
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 
 <meta name="theme-color" content="#2563eb">
 
 <title>🚌 버스 시간표</title>
 
 <style>
-
-* {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
 }
 
-body {
-    margin: 0;
-    background: #f3f6fa;
-    color: #172033;
+body{
+    margin:0;
+    background:#f3f6fa;
+    color:#172033;
     font-family:
         -apple-system,
         BlinkMacSystemFont,
@@ -33,720 +28,595 @@ body {
         sans-serif;
 }
 
-button,
-input {
-    font-family: inherit;
+button,input{
+    font-family:inherit;
 }
 
-.app {
-    max-width: 520px;
-    min-height: 100vh;
-    margin: auto;
+button{
+    cursor:pointer;
 }
 
-
-/* =========================
-   HEADER
-========================= */
-
-.header {
-    background: linear-gradient(
-        135deg,
-        #2563eb,
-        #1d4ed8
-    );
-
-    color: white;
-
-    padding:
-        28px
-        20px
-        25px;
-
-    border-radius:
-        0
-        0
-        26px
-        26px;
+.app{
+    max-width:520px;
+    min-height:100vh;
+    margin:auto;
 }
 
-.title {
-    font-size: 25px;
-    font-weight: 900;
+.header{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:#fff;
+    padding:28px 20px 25px;
+    border-radius:0 0 26px 26px;
 }
 
-.subtitle {
-    margin-top: 5px;
-    font-size: 13px;
-    opacity: .82;
+.title{
+    font-size:25px;
+    font-weight:900;
 }
 
-.clock {
-    margin-top: 20px;
-    font-size: 38px;
-    font-weight: 900;
-    letter-spacing: -1px;
+.subtitle{
+    margin-top:5px;
+    font-size:13px;
+    opacity:.82;
 }
 
-.date {
-    margin-top: 3px;
-    font-size: 13px;
-    opacity: .85;
+.clock{
+    margin-top:20px;
+    font-size:38px;
+    font-weight:900;
+    letter-spacing:-1px;
 }
 
-
-/* =========================
-   CONTENT
-========================= */
-
-.content {
-    padding: 16px;
+.date{
+    margin-top:3px;
+    font-size:13px;
+    opacity:.85;
 }
 
-.card {
-    background: white;
-    border-radius: 19px;
-    padding: 17px;
-    margin-bottom: 13px;
-
-    box-shadow:
-        0 3px 15px rgba(0,0,0,.05);
+.content{
+    padding:16px;
 }
 
-.label {
-    font-size: 13px;
-    font-weight: 700;
-    color: #667085;
-    margin-bottom: 9px;
+.card{
+    background:#fff;
+    border-radius:19px;
+    padding:17px;
+    margin-bottom:13px;
+    box-shadow:0 3px 15px rgba(0,0,0,.05);
 }
 
-
-/* =========================
-   DAY
-========================= */
-
-.dayBadge {
-    display: inline-block;
-
-    padding:
-        5px
-        9px;
-
-    border-radius: 8px;
-
-    background: #eff6ff;
-    color: #2563eb;
-
-    font-size: 12px;
-    font-weight: 800;
+.label{
+    font-size:13px;
+    font-weight:700;
+    color:#667085;
+    margin-bottom:9px;
 }
 
-
-/* =========================
-   FAVORITES
-========================= */
-
-.favoriteTitle {
-    font-size: 18px;
-    font-weight: 900;
-    margin-bottom: 12px;
+.dayBadge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:8px;
+    background:#eff6ff;
+    color:#2563eb;
+    font-size:12px;
+    font-weight:800;
 }
 
-.favoriteItem {
-    border-radius: 14px;
-    background: #f7f9fc;
-    margin-bottom: 9px;
-    overflow: hidden;
-    border: 1px solid #edf0f5;
+/* 즐겨찾기 */
+
+.favoriteHeader{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
 }
 
-.favoriteMain {
-    width: 100%;
-    border: none;
-    background: transparent;
-    text-align: left;
-    padding: 14px;
-    cursor: pointer;
+.favoriteHeaderLeft{
+    min-width:0;
 }
 
-.favoriteMain:active {
-    background: #edf3ff;
-    transform: scale(.99);
+.favoriteTitle{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
 }
 
-.favoriteTop {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.favoriteTitleMain{
+    font-size:13px;
+    font-weight:800;
+    color:#667085;
 }
 
-.favoriteStopName {
-    font-size: 17px;
-    font-weight: 900;
+.favoriteHint{
+    font-size:11px;
+    color:#98a2b3;
 }
 
-.favoriteDelete {
-    border: none;
-    background: #eef1f6;
-    color: #667085;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    font-size: 14px;
-    font-weight: 900;
+.favoriteStar{
+    border:none;
+    background:none;
+    font-size:28px;
+    padding:0;
+    flex:none;
 }
 
-.favoriteDelete:active {
-    transform: scale(.88);
-    background: #dfe5ee;
+.favoriteList{
+    margin-top:13px;
 }
 
-.favoriteTimes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin-top: 10px;
+.favoriteItem{
+    background:#f6f8fb;
+    border-radius:15px;
+    margin-top:9px;
+    overflow:hidden;
 }
 
-.favoriteDirection {
-    background: white;
-    border-radius: 9px;
-    padding: 8px;
+.favoriteSummary{
+    width:100%;
+    border:0;
+    background:transparent;
+    text-align:left;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
 }
 
-.favoriteDirectionLabel {
-    font-size: 10px;
-    color: #667085;
+.favoriteSummary:active{
+    background:#edf3ff;
 }
 
-.favoriteDirectionTime {
-    margin-top: 2px;
-    font-size: 18px;
-    font-weight: 900;
+.favoriteStopName{
+    font-size:17px;
+    font-weight:900;
 }
 
-.favoriteDirectionTime.clockwise {
-    color: #2563eb;
+.favoriteNext{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+    margin-top:5px;
 }
 
-.favoriteDirectionTime.counter {
-    color: #8b5cf6;
+.nextDirection{
+    background:#fff;
+    border-radius:10px;
+    padding:9px;
 }
 
-.favoriteDetail {
-    padding: 0 12px 12px;
+.nextDirectionLabel{
+    font-size:10px;
+    color:#667085;
 }
 
-.favoriteDetailInner {
-    border-top: 1px solid #e6eaf0;
-    padding-top: 3px;
+.nextDirectionTime{
+    margin-top:2px;
+    font-size:19px;
+    font-weight:900;
 }
 
-
-/* =========================
-   DIRECTION RESULT
-========================= */
-
-.directionCard {
-    margin-top: 14px;
-
-    border-radius: 15px;
-
-    background: #f6f8fb;
-
-    padding: 15px;
+.nextDirectionTime.clockwise{
+    color:#2563eb;
 }
 
-.directionTitle {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-
-    font-size: 14px;
-    font-weight: 800;
+.nextDirectionTime.counter{
+    color:#8b5cf6;
 }
 
-.directionDot {
-    width: 9px;
-    height: 9px;
-
-    border-radius: 50%;
-
-    background: #2563eb;
+.chevron{
+    color:#98a2b3;
+    font-size:18px;
+    transition:transform .2s;
 }
 
-.directionDot.counter {
-    background: #8b5cf6;
+.favoriteItem.open .chevron{
+    transform:rotate(180deg);
 }
 
-.busTime {
-    margin-top: 7px;
+/* 방향 상세 */
 
-    font-size: 39px;
-    font-weight: 900;
-
-    color: #2563eb;
-
-    letter-spacing: -2px;
+.detail{
+    display:none;
+    padding:0 12px 12px;
 }
 
-.counterTime {
-    color: #8b5cf6;
+.favoriteItem.open .detail{
+    display:block;
 }
 
-.after {
-    font-size: 15px;
-    font-weight: 700;
+.directionCard{
+    margin-top:9px;
+    border-radius:14px;
+    background:#fff;
+    padding:13px;
 }
 
-.after span {
-    color: #2563eb;
+.directionTitle{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:14px;
+    font-weight:800;
 }
 
-.counterAfter span {
-    color: #8b5cf6;
+.directionDot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#2563eb;
 }
 
-.smallTimes {
-    display: grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-    gap: 7px;
-
-    margin-top: 12px;
+.directionDot.counter{
+    background:#8b5cf6;
 }
 
-.smallTime {
-    background: white;
-
-    border-radius: 10px;
-
-    padding: 9px;
+.busTime{
+    margin-top:6px;
+    font-size:35px;
+    font-weight:900;
+    color:#2563eb;
+    letter-spacing:-2px;
 }
 
-.smallTimeLabel {
-    font-size: 10px;
-    color: #667085;
+.counterTime{
+    color:#8b5cf6;
 }
 
-.smallTimeValue {
-    margin-top: 2px;
-
-    font-size: 17px;
-    font-weight: 800;
+.after{
+    font-size:14px;
+    font-weight:700;
 }
 
-
-/* =========================
-   SEARCH
-========================= */
-
-.searchHelp {
-    margin-top: -3px;
-    margin-bottom: 9px;
-
-    color: #8a94a6;
-
-    font-size: 11px;
+.after span{
+    color:#2563eb;
 }
 
-.search {
-    width: 100%;
-    height: 51px;
-
-    border:
-        1px solid
-        #d8dee8;
-
-    border-radius: 13px;
-
-    padding:
-        0
-        14px;
-
-    font-size: 16px;
-
-    outline: none;
+.counterAfter span{
+    color:#8b5cf6;
 }
 
-.search:focus {
-    border-color: #2563eb;
-    box-shadow:
-        0 0 0 3px
-        rgba(37,99,235,.08);
+.smallTimes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+    margin-top:11px;
 }
 
-.stopList {
-    margin-top: 8px;
-
-    max-height: 260px;
-
-    overflow-y: auto;
-
-    border-radius: 12px;
+.smallTime{
+    background:#f6f8fb;
+    border-radius:9px;
+    padding:8px;
 }
 
-.stop {
-    padding: 14px;
-
-    background: #f8fafc;
-
-    border-bottom:
-        1px solid
-        #edf0f4;
-
-    font-size: 15px;
-
-    cursor: pointer;
+.smallTimeLabel{
+    font-size:10px;
+    color:#667085;
 }
 
-.stop:last-child {
-    border-bottom: none;
+.smallTimeValue{
+    margin-top:2px;
+    font-size:16px;
+    font-weight:800;
 }
 
-.stop:active {
-    background: #eaf1ff;
-    transform: scale(.995);
+/* 검색 */
+
+.searchWrap{
+    position:relative;
 }
 
-.noSearchResult {
-    padding: 16px;
-    text-align: center;
-    color: #667085;
-    font-size: 13px;
+.search{
+    width:100%;
+    height:51px;
+    border:1px solid #d8dee8;
+    border-radius:13px;
+    padding:0 14px;
+    font-size:16px;
+    outline:none;
 }
 
-
-/* =========================
-   SELECTED STOP
-========================= */
-
-.selectedName {
-    font-size: 20px;
-    font-weight: 900;
+.search:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.08);
 }
 
-
-/* =========================
-   FAVORITE BUTTON
-========================= */
-
-.setFavorite {
-    width: 100%;
-
-    margin-top: 10px;
-
-    border: none;
-
-    border-radius: 11px;
-
-    padding: 13px;
-
-    background: #2563eb;
-
-    color: white;
-
-    font-size: 14px;
-    font-weight: 800;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 4px 10px
-        rgba(37,99,235,.18);
-
-    transition:
-        transform .08s ease,
-        background .15s ease,
-        box-shadow .15s ease;
+.searchHint{
+    margin-top:7px;
+    color:#98a2b3;
+    font-size:11px;
 }
 
-.setFavorite:active {
-    transform:
-        scale(.96)
-        translateY(1px);
-
-    background: #1d4ed8;
-
-    box-shadow:
-        0 1px 4px
-        rgba(37,99,235,.15);
+.stopList{
+    margin-top:8px;
+    max-height:260px;
+    overflow-y:auto;
+    border-radius:12px;
 }
 
-.setFavorite.saved {
-    background: #16a34a;
+.stop{
+    padding:13px 14px;
+    background:#f8fafc;
+    border-bottom:1px solid #edf0f4;
+    font-size:15px;
 }
 
-
-/* =========================
-   EMPTY
-========================= */
-
-.empty {
-    text-align: center;
-
-    color: #667085;
-
-    font-size: 14px;
-
-    line-height: 1.6;
-
-    padding: 17px 5px;
+.stop:last-child{
+    border-bottom:none;
 }
 
-
-/* =========================
-   INFO
-========================= */
-
-.allStopTitle {
-    font-size: 17px;
-    font-weight: 800;
-
-    margin-bottom: 12px;
+.stop:active{
+    background:#eaf1ff;
 }
 
-.infoList {
-    color: #667085;
-    font-size: 14px;
-    line-height: 1.75;
+/* 선택 정류장 */
+
+.selectedCard{
+    display:none;
 }
 
-
-/* =========================
-   TOAST
-========================= */
-
-.toast {
-    position: fixed;
-
-    left: 50%;
-
-    bottom: 24px;
-
-    transform:
-        translate(-50%, 20px);
-
-    background:
-        rgba(23,32,51,.92);
-
-    color: white;
-
-    padding:
-        11px
-        17px;
-
-    border-radius: 12px;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    opacity: 0;
-
-    pointer-events: none;
-
-    transition:
-        opacity .2s ease,
-        transform .2s ease;
-
-    z-index: 1000;
+.selectedHeader{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
 }
 
-.toast.show {
-    opacity: 1;
-
-    transform:
-        translate(-50%, 0);
+.selectedName{
+    font-size:20px;
+    font-weight:900;
 }
 
+.setFavorite{
+    border:none;
+    border-radius:11px;
+    padding:10px 13px;
+    background:#2563eb;
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+}
 
-/* =========================
-   RESPONSIVE
-========================= */
+.setFavorite.saved{
+    background:#e9eef7;
+    color:#475467;
+}
 
-@media (min-width:600px) {
+.selectedResults{
+    margin-top:12px;
+}
 
-    .app {
-        margin-top: 20px;
-        margin-bottom: 20px;
+/* 외출 복귀 */
 
-        border-radius: 25px;
+.supportTitle{
+    font-size:17px;
+    font-weight:900;
+}
 
-        overflow: hidden;
+.supportBus{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-top:9px;
+    padding:12px;
+    border-radius:12px;
+    background:#f6f8fb;
+    font-size:14px;
+}
 
-        box-shadow:
-            0 10px 40px
-            rgba(0,0,0,.08);
+.supportTime{
+    font-size:17px;
+    font-weight:900;
+    color:#2563eb;
+}
+
+/* 안내 */
+
+.infoText{
+    color:#667085;
+    font-size:14px;
+    line-height:1.75;
+}
+
+.empty{
+    text-align:center;
+    color:#667085;
+    font-size:14px;
+    line-height:1.6;
+    padding:17px 5px;
+}
+
+.noResult{
+    padding:15px;
+    text-align:center;
+    color:#98a2b3;
+    font-size:13px;
+}
+
+@media(min-width:600px){
+    .app{
+        margin-top:20px;
+        margin-bottom:20px;
+        border-radius:25px;
+        overflow:hidden;
+        box-shadow:0 10px 40px rgba(0,0,0,.08);
     }
-
 }
-
 </style>
 </head>
-
 
 <body>
 
 <div class="app">
 
-
 <header class="header">
-
-    <div class="title">
-        🚌 버스 시간표
-    </div>
-
-    <div class="subtitle">
-        현재 시각 기준 다음 버스
-    </div>
-
-    <div
-        class="clock"
-        id="clock">
-        00:00:00
-    </div>
-
-    <div
-        class="date"
-        id="date">
-    </div>
-
+    <div class="title">🚌 버스 시간표</div>
+    <div class="subtitle">현재 시각 기준 다음 버스</div>
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="date" id="date"></div>
 </header>
-
 
 <main class="content">
 
-
-<!-- =========================
-     DAY
-========================= -->
-
 <section class="card">
-
-    <div
-        class="dayBadge"
-        id="dayBadge">
-        평일 시간표
+    <div class="dayBadge" id="dayBadge">평일 시간표</div>
+    <div id="dayText" style="margin-top:8px;font-size:14px;">
+        오늘은 평일 시간표를 사용합니다.
     </div>
-
-    <div
-        id="dayText"
-        style="
-            margin-top:8px;
-            font-size:14px;
-        ">
-        오늘은 평일 운행입니다.
-    </div>
-
 </section>
 
 
 <!-- =========================
-     FAVORITES
+     즐겨찾기
 ========================= -->
 
 <section class="card">
 
-    <div class="favoriteTitle">
-        ⭐ 즐겨찾기
-    </div>
+    <div class="favoriteHeader">
 
-    <div id="favoriteList">
+        <div class="favoriteHeaderLeft">
 
-        <div class="empty">
-            자주 이용하는 정류장을<br>
-            아래에서 즐겨찾기로 추가해주세요.
+            <div class="favoriteTitle">
+                <span class="favoriteTitleMain">
+                    ⭐ 즐겨찾기 정류장
+                </span>
+
+                <span class="favoriteHint">
+                    클릭 시 펼쳐져 추가 정보를 제공합니다
+                </span>
+            </div>
+
         </div>
 
     </div>
 
+    <div id="favoriteList" class="favoriteList"></div>
+
 </section>
 
 
 <!-- =========================
-     SEARCH
+     검색
 ========================= -->
 
 <section class="card">
 
-    <div class="label">
-        정류장 선택
+    <div class="label">정류장 선택</div>
+
+    <div class="searchWrap">
+
+        <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="🔍 정류장 이름 또는 초성 검색"
+            autocomplete="off"
+            spellcheck="false"
+        >
+
+        <div class="searchHint">
+            예: 수송대대 → ㅅㅅㄷㄷ · 띄어쓰기가 달라도 검색 가능
+        </div>
+
     </div>
 
-    <div class="searchHelp">
-        💡 띄어쓰기 없이 검색하거나 초성으로도 검색할 수 있어요.
-        <br>
-        ex. 수송대대 → <b>ㅅㅅㄷㄷ</b>
-    </div>
-
-    <input
-        id="search"
-        class="search"
-        placeholder="🔍 정류장 이름 검색"
-        autocomplete="off"
-        oninput="renderStops()">
-
-    <div
-        id="stopList"
-        class="stopList">
-    </div>
+    <div id="stopList" class="stopList"></div>
 
 </section>
 
 
 <!-- =========================
-     SELECTED STOP
+     검색 결과 상세
 ========================= -->
 
-<section
-    class="card"
-    id="selectedCard"
-    style="display:none;">
+<section class="card selectedCard" id="selectedCard">
 
-    <div class="label">
-        선택한 정류장
+    <div class="selectedHeader">
+
+        <div>
+            <div class="label">선택한 정류장</div>
+            <div class="selectedName" id="selectedName"></div>
+        </div>
+
+        <button
+            class="setFavorite"
+            id="favoriteButton">
+            ⭐ 즐겨찾기 추가
+        </button>
+
     </div>
 
-    <div
-        id="selectedName"
-        class="selectedName">
-    </div>
-
-    <button
-        id="favoriteButton"
-        class="setFavorite"
-        onclick="toggleSelectedFavorite()">
-
-        ⭐ 이 정류장을 즐겨찾기로 설정
-
-    </button>
+    <div id="selectedResults" class="selectedResults"></div>
 
 </section>
 
 
 <!-- =========================
-     INFO
+     외출 복귀 지원 버스
 ========================= -->
 
 <section class="card">
 
-    <div class="allStopTitle">
-        이용 방법
+    <div class="supportTitle">
+        외출 복귀 지원 버스
     </div>
 
-    <div class="infoList">
+    <div class="supportBus">
+        <span>
+            <span class="supportTime">21:00</span>
+            1정문
+        </span>
 
-        ① 자주 이용하는 정류장을 선택합니다.<br>
+        <span>→</span>
 
-        ② ⭐ 즐겨찾기로 설정합니다.<br>
+        <span>
+            <span class="supportTime">21:10</span>
+            방촌문
+        </span>
+    </div>
 
-        ③ 즐겨찾기에서는 각 방향의 가장 빠른
-        버스를 바로 확인할 수 있습니다.<br>
+    <div class="supportBus">
+        <span>
+            <span class="supportTime">21:30</span>
+            1정문
+        </span>
 
-        ④ 즐겨찾기 정류장을 누르면
-        다음 3개 버스의 상세 시간표를 확인할 수 있습니다.<br>
+        <span>→</span>
+
+        <span>
+            <span class="supportTime">21:40</span>
+            방촌문
+        </span>
+    </div>
+
+</section>
+
+
+<!-- =========================
+     이용 안내
+========================= -->
+
+<section class="card">
+
+    <div class="supportTitle">
+        이용 안내
+    </div>
+
+    <div class="infoText" style="margin-top:10px;">
+
+        ① 자주 이용하는 정류장을 검색하여
+        즐겨찾기에 추가합니다.<br>
+
+        ② 즐겨찾기에서는 시계방향·반시계방향의
+        가장 빠른 버스를 바로 확인할 수 있습니다.<br>
+
+        ③ 즐겨찾기 정류장을 누르면 다음 버스와
+        이후 시간표를 펼쳐서 확인할 수 있습니다.<br>
+
+        ④ 검색 결과를 누르면 즐겨찾기 여부와 관계없이
+        해당 정류장의 버스 정보를 확인할 수 있습니다.<br>
 
         ⑤ 전투휴무 및 재충전일은 반영되지 않습니다.
 
@@ -754,65 +624,38 @@ input {
 
 </section>
 
-
 </main>
-
-</div>
-
-
-<div
-    id="toast"
-    class="toast">
 </div>
 
 
 <script>
-
-
-/* ======================================================
-   시간표 데이터
-====================================================== */
-
-
-/*
-    시간표는
-
-    출발시간 + 정류장별 offset
-
-    방식으로 관리한다.
-
-    단, 실제 표에서 동일 정류장이
-    여러 번 등장하는 경우가 있으므로
-    "정류장 이름"은 최종적으로 한 번의 검색 항목으로
-    합쳐서 보여준다.
-*/
-
+/* =========================================================
+   버스 시간표
+========================================================= */
 
 const timetable = {
 
     weekday: {
 
         clockwise: {
-
             stops: [
-
-                "관사(출발)",
+                "관사 33동(출발)",
                 "관사 31동",
                 "관사 3동",
                 "관사 30동",
                 "11비 BX",
                 "한마음회관",
                 "군수사 생활관",
-                "새마음회관 (종합보급창)",
+                "새마음회관",
                 "군수사 BOQ",
                 "국궁장 입구",
                 "방촌문",
-                "110정 비중대",
+                "110정비중대",
                 "110SQ",
                 "대공 방어대",
                 "3식당",
                 "건설 장비반",
-                "BTL 주차장 (BTL 102동)",
+                "BTL 주차장",
                 "1정문",
                 "방어중대",
                 "2정문",
@@ -826,60 +669,34 @@ const timetable = {
                 "관사 3동",
                 "관사 31동",
                 "관사 33동(도착)"
-
             ],
 
             departures: [
-
-                "06:20",
-                "06:50",
-                "07:20",
-                "07:50",
-                "08:40",
-                "11:00",
-                "11:30",
-                "11:50",
-                "12:20",
-                "12:40",
-                "13:30",
-                "14:20",
-                "15:10",
-                "16:00",
-                "16:50",
-                "17:20",
-                "17:50",
-                "18:40",
-                "19:20",
-                "20:00",
-                "20:40",
-                "21:20",
-                "22:00",
-                "22:40",
-                "23:20",
-                "24:00"
-
+                "06:20","06:50","07:20","07:50",
+                "08:40","11:00","11:30","11:50",
+                "12:20","12:40","13:30","14:20",
+                "15:10","16:00","16:50","17:20",
+                "17:50","18:40","19:20","20:00",
+                "20:40","21:20","22:00","22:40",
+                "23:20","24:00"
             ],
 
             offsets: [
-
                 0,1,2,3,4,6,7,8,9,10,
                 12,15,16,17,18,19,20,21,22,24,
-                27,29,30,32,33,34,35,36,38
-
+                27,29,30,32,33,34,35,37,38
             ]
-
         },
 
 
         counterClockwise: {
 
             stops: [
-
                 "방촌문(출발)",
                 "국궁장 입구",
                 "군수사 BOQ",
-                "새마음회관 (종합보급창)",
-                "새마음회관 (종합보급창)",
+                "새마음회관",
+                "종합보급창",
                 "한마음회관",
                 "11비 BOQ",
                 "관사 30동",
@@ -888,7 +705,6 @@ const timetable = {
                 "관사 33동",
                 "관사 31동",
                 "관사 3동",
-                "관사 30동",
                 "관사 30동",
                 "11비 BOQ",
                 "군수사 삼거리",
@@ -899,71 +715,52 @@ const timetable = {
                 "2정문",
                 "방어중대",
                 "1정문",
-                "BTL 주차장 (BTL 102동)",
+                "BTL 102동",
                 "건설 장비반",
                 "3식당",
                 "대공 방어대",
                 "110SQ",
-                "110정 비중대",
+                "110정비중대",
                 "방촌문(도착)"
-
             ],
 
             departures: [
-
-                "06:20",
-                "06:50",
-                "07:20",
-                "07:40",
-                "08:00",
-                "08:50",
-                "10:50",
-                "11:10",
-                "11:30",
-                "12:00",
-                "12:30",
-                "13:30",
-                "14:30",
-                "16:00",
-                "16:40",
-                "17:30",
-                "18:10",
-                "18:50",
-                "19:30",
-                "20:10"
-
+                "06:20","06:50","07:20","07:40",
+                "08:00","08:50","10:50","11:10",
+                "11:30","12:00","12:30","13:30",
+                "14:30","16:00","16:40","17:30",
+                "18:10","18:50","19:30","20:10"
             ],
 
             offsets: [
-
                 0,2,3,4,5,7,8,9,10,11,
                 12,13,14,15,16,17,19,21,22,24,
                 26,27,29,30,31,32,33,34,35,38
+            ],
 
-            ]
-
+            /* 17:09 특수 운행 */
+            special: {
+                departure: "17:09",
+                startStop: "11비 BX",
+                offsetsFromStart: [
+                    0,1,3,4,6,7,8,9,10,11,12,13,14
+                ]
+            }
         }
-
     },
 
-
-    /* ==================================================
-       휴무일
-    ================================================== */
 
     holiday: {
 
         clockwise: {
-
             stops: [
-
                 "방촌문(출발)",
-                "110정 비중대",
+                "110정비중대",
                 "110SQ",
                 "대공 방어대",
                 "3식당",
                 "건설 장비반",
-                "BTL 주차장 (BTL 102동)",
+                "BTL 주차장",
                 "1정문",
                 "방어중대",
                 "2정문",
@@ -983,50 +780,33 @@ const timetable = {
                 "11비 BOQ",
                 "한마음회관",
                 "군수사 생활관",
-                "새마음회관 (종합보급창)",
+                "새마음회관",
                 "군수사 BOQ",
                 "국궁장",
                 "방촌문(도착)"
-
             ],
 
             departures: [
-
-                "07:50",
-                "10:30",
-                "12:30",
-                "13:30",
-                "14:30",
-                "16:30",
-                "17:30",
-                "20:00",
-                "21:00",
-                "22:00",
-                "23:00",
-                "24:00"
-
+                "07:50","10:30","12:30","13:30",
+                "14:30","16:30","17:30","20:00",
+                "21:00","22:00","23:00","24:00"
             ],
 
             offsets: [
-
                 0,3,4,5,6,7,8,9,10,11,
                 13,15,16,17,18,19,20,21,22,23,
                 24,25,26,27,28,30,31,32,34,35
-
             ]
-
         },
 
 
         counterClockwise: {
-
             stops: [
-
                 "방촌문(출발)",
                 "국궁장 입구",
                 "군수사 BOQ",
-                "새마음회관 (종합보급창)",
-                "새마음회관 (종합보급창)",
+                "새마음회관",
+                "종합보급창",
                 "한마음회관",
                 "11비 BOQ",
                 "관사 30동",
@@ -1035,7 +815,6 @@ const timetable = {
                 "관사 33동",
                 "관사 31동",
                 "관사 3동",
-                "관사 30동",
                 "관사 30동",
                 "11비 BOQ",
                 "군수사 삼거리",
@@ -1046,416 +825,392 @@ const timetable = {
                 "2정문",
                 "방어중대",
                 "1정문",
-                "BTL 주차장 (BTL 102동)",
+                "BTL 102동",
                 "건설 장비반",
                 "3식당",
                 "대공 방어대",
                 "110SQ",
-                "110정 비중대",
+                "110정비중대",
                 "방촌문(도착)"
-
             ],
 
             departures: [
-
-                "07:15",
-                "08:25",
-                "09:30",
-                "11:10",
-                "11:30",
-                "13:30",
-                "15:30",
-                "17:00",
-                "18:30",
-                "19:30"
-
+                "07:15","08:25","09:30","11:10","11:30",
+                "13:30","15:30","17:00","18:30","19:30"
             ],
 
             offsets: [
-
                 0,1,3,4,5,7,8,9,10,11,
                 12,13,14,15,16,17,18,19,20,22,
                 23,24,26,27,28,29,30,31,32,35
-
             ]
-
         }
-
     }
-
 };
 
 
-/* ======================================================
-   17:09 이후 반시계 11비 BX 운행
-====================================================== */
+/* =========================================================
+   같은 정류장 표시명 처리
+========================================================= */
+
+const aliases = {
+    "새마음회관": "새마음회관(종합보급창)",
+    "종합보급창": "새마음회관(종합보급창)",
+
+    "BTL 주차장": "BTL 주차장(BTL102동)",
+    "BTL 102동": "BTL 주차장(BTL102동)"
+};
 
 
-/*
-    사용자가 지정한 추가 일반 운행.
-
-    기존의 증편/퇴근 지원버스와 구분하여
-    11비 BX 정류장에서 확인할 수 있도록 추가한다.
-*/
-
-const extraCounterBX = [
-
-    "17:09"
-
-];
-
-
-/* ======================================================
+/* =========================================================
    상태
-====================================================== */
+========================================================= */
 
 let selectedStop = null;
+let expandedFavorite = null;
 
-let expandedFavorites = new Set();
 
+/* =========================================================
+   시간 유틸
+========================================================= */
 
-/* ======================================================
-   정류장 표시명 정리
-====================================================== */
+function timeToMinutes(time){
 
-function displayStopName(name) {
+    const [h,m] =
+        time.split(":").map(Number);
 
-    return name
-        .replace("국공장", "국궁장");
-
+    return h * 60 + m;
 }
 
 
-/* ======================================================
-   검색용 이름 정규화
-====================================================== */
+function minutesToTime(total){
 
-function normalizeSearchText(text) {
-
-    return String(text)
-        .toLowerCase()
-        .replace(/\s+/g, "")
-        .replace(/[()]/g, "");
-
-}
-
-
-/* ======================================================
-   한글 초성 추출
-====================================================== */
-
-const CHOSEONG = [
-
-    "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ",
-    "ㄹ","ㅁ","ㅂ","ㅃ","ㅅ",
-    "ㅆ","ㅇ","ㅈ","ㅉ","ㅊ",
-    "ㅋ","ㅌ","ㅍ","ㅎ"
-
-];
-
-
-function getChoseong(text) {
-
-    let result = "";
-
-    for (
-        const char of text
-    ) {
-
-        const code =
-            char.charCodeAt(0);
-
-        if (
-            code >= 0xAC00 &&
-            code <= 0xD7A3
-        ) {
-
-            const index =
-                Math.floor(
-                    (code - 0xAC00) / 588
-                );
-
-            result +=
-                CHOSEONG[index];
-
-        }
-        else if (
-            /[ㄱ-ㅎ]/.test(char)
-        ) {
-
-            result += char;
-
-        }
-
-    }
-
-    return result;
-
-}
-
-
-/* ======================================================
-   검색 매칭
-====================================================== */
-
-function matchesSearch(
-    stop,
-    keyword
-) {
-
-    if (!keyword) {
-
-        return true;
-
-    }
-
-    const name =
-        displayStopName(stop);
-
-    const input =
-        normalizeSearchText(keyword);
-
-    const normalizedName =
-        normalizeSearchText(name);
-
-    /*
-       일반 문자열 검색
-    */
-
-    if (
-        normalizedName.includes(input)
-    ) {
-
-        return true;
-
-    }
-
-    /*
-       초성 검색
-    */
-
-    const chosung =
-        getChoseong(
-            normalizedName
-        );
-
-    const normalizedInput =
-        normalizeSearchText(keyword);
-
-    if (
-        chosung.includes(
-            normalizedInput
-        )
-    ) {
-
-        return true;
-
-    }
-
-    /*
-       입력 자체가 초성만 있는 경우
-    */
-
-    if (
-        /^[ㄱ-ㅎ]+$/.test(keyword)
-    ) {
-
-        return chosung.includes(keyword);
-
-    }
-
-    return false;
-
-}
-
-
-/* ======================================================
-   휴일 판단
-====================================================== */
-
-
-/*
-   한국의 공휴일을 반영한다.
-
-   토/일은 항상 휴무일.
-
-   아래에는 고정 공휴일과
-   현재 사용 시점의 주요 공휴일을 포함한다.
-
-   전투휴무/재충전일은 별도 정보가 없으므로
-   자동 반영하지 않는다.
-*/
-
-
-const fixedHolidayMMDD = new Set([
-
-    "01-01",   // 신정
-    "03-01",   // 삼일절
-    "05-05",   // 어린이날
-    "06-06",   // 현충일
-    "07-17",   // 제헌절
-    "08-15",   // 광복절
-    "10-03",   // 개천절
-    "10-09",   // 한글날
-    "12-25"    // 성탄절
-
-]);
-
-
-/*
-   2026년 실제 공휴일/대체공휴일 등.
-*/
-
-const specialHolidayDates = new Set([
-
-    "2026-01-01",
-
-    "2026-02-16",
-    "2026-02-17",
-    "2026-02-18",
-
-    "2026-03-01",
-    "2026-03-02",
-
-    "2026-05-05",
-    "2026-05-24",
-    "2026-05-25",
-
-    "2026-06-03",
-    "2026-06-06",
-
-    "2026-07-17",
-
-    "2026-08-15",
-    "2026-08-17",
-
-    "2026-09-24",
-    "2026-09-25",
-    "2026-09-26",
-    "2026-09-28",
-
-    "2026-10-03",
-    "2026-10-05",
-    "2026-10-09",
-
-    "2026-12-25"
-
-]);
-
-
-function dateKey(date) {
-
-    const y =
-        date.getFullYear();
+    const h =
+        Math.floor(total / 60);
 
     const m =
-        String(
-            date.getMonth() + 1
-        ).padStart(2,"0");
+        total % 60;
 
-    const d =
-        String(
-            date.getDate()
-        ).padStart(2,"0");
+    return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+}
+
+
+function currentMinutes(){
+
+    const d = new Date();
+
+    return d.getHours() * 60 + d.getMinutes();
+}
+
+
+function isNextDayTime(time){
+
+    return timeToMinutes(time) >= 1440;
+}
+
+
+/* =========================================================
+   공휴일
+   =========================================================
+
+   주말은 기본 휴무일.
+   아래 배열에 날짜를 넣으면 해당 날짜도 휴무일로 처리.
+
+   날짜가 추가되어도 앱 구조를 건드릴 필요 없이
+   이 배열만 갱신하면 됨.
+========================================================= */
+
+const HOLIDAY_DATES = new Set([
+    /*
+      예:
+      "2026-01-01",
+      "2026-03-01",
+      "2026-05-05",
+      "2026-06-06",
+      "2026-07-17",
+      "2026-08-15",
+      "2026-10-03",
+      "2026-10-09",
+      "2026-12-25"
+    */
+]);
+
+
+function dateKey(date = new Date()){
+
+    const y = date.getFullYear();
+    const m = String(date.getMonth()+1).padStart(2,"0");
+    const d = String(date.getDate()).padStart(2,"0");
 
     return `${y}-${m}-${d}`;
-
 }
 
 
-function isHoliday() {
+function isHoliday(){
 
-    const date =
-        new Date();
-
-    const day =
-        date.getDay();
-
-    /*
-       일요일 / 토요일
-    */
-
-    if (
-        day === 0 ||
-        day === 6
-    ) {
-
-        return true;
-
-    }
-
-    const key =
-        dateKey(date);
-
-    /*
-       특정 공휴일
-    */
-
-    if (
-        specialHolidayDates.has(key)
-    ) {
-
-        return true;
-
-    }
-
-    /*
-       고정 공휴일
-    */
-
-    const mmdd =
-        key.slice(5);
-
-    if (
-        fixedHolidayMMDD.has(mmdd)
-    ) {
-
-        return true;
-
-    }
-
-    return false;
-
-}
-
-
-/* ======================================================
-   현재 시간
-====================================================== */
-
-function currentMinutes() {
-
-    const d =
-        new Date();
+    const day = new Date().getDay();
 
     return (
-        d.getHours() * 60 +
-        d.getMinutes()
+        day === 0 ||
+        day === 6 ||
+        HOLIDAY_DATES.has(dateKey())
     );
-
 }
 
 
-function timeToMinutes(time) {
+function getSchedule(){
 
-    const p =
-        time.split(":")
-           .map(Number);
+    return isHoliday()
+        ? timetable.holiday
+        : timetable.weekday;
+}
 
-    let result =
-        p[0] * 60 + p[1];
+
+/* =========================================================
+   표시명
+========================================================= */
+
+function displayStop(name){
+
+    return aliases[name] || name;
+}
+
+
+/* =========================================================
+   정류장 키
+========================================================= */
+
+function logicalStop(name){
+
+    return aliases[name] || name;
+}
+
+
+/* =========================================================
+   시간표를 실제 정류장별 시간으로 변환
+========================================================= */
+
+function buildStopTimes(directionData){
+
+    const result = {};
+
+    if(!directionData) return result;
+
+    const {
+        stops = [],
+        departures = [],
+        offsets = []
+    } = directionData;
 
     /*
-       24:00 → 1440
-       24:xx → 1440+
+       출발시각 × offset 조합으로 생성.
+       데이터 개수가 정확히 맞는 범위까지만 생성.
     */
 
-    return result;
+    departures.forEach(departure => {
 
+        const departureMin =
+            timeToMinutes(departure);
+
+        stops.forEach((stop,index) => {
+
+            if(index >= offsets.length) return;
+
+            const offset = offsets[index];
+
+            if(typeof offset !== "number") return;
+
+            const arrival =
+                departureMin + offset;
+
+            if(!result[logicalStop(stop)]){
+                result[logicalStop(stop)] = [];
+            }
+
+            result[logicalStop(stop)].push(
+                minutesToTime(arrival)
+            );
+
+        });
+
+    });
+
+
+    Object.keys(result).forEach(key => {
+
+        result[key] =
+            [...new Set(result[key])]
+            .sort(
+                (a,b) =>
+                    timeToMinutes(a) -
+                    timeToMinutes(b)
+            );
+
+    });
+
+    return result;
 }
 
 
-function formatTimeFromMinutes(minutes) {
+/* =========================================================
+   특수 반시계 17:09
+========================================================= */
+
+function addSpecialCounterClockwise(){
+
+    const data =
+        timetable.weekday.counterClockwise;
+
+    if(!data.special) return;
+
+    const special =
+        data.special;
+
+    const startIndex =
+        data.stops.indexOf(
+            special.startStop
+        );
+
+    if(startIndex < 0) return;
+
+    const departure =
+        timeToMinutes(
+            special.departure
+        );
+
+    const offset =
+        special.offsetsFromStart;
+
+    /*
+       11비 BX부터 이후 정류장만 운행.
+    */
+
+    for(
+        let i = startIndex;
+        i < data.stops.length;
+        i++
+    ){
+
+        const offsetIndex =
+            i - startIndex;
+
+        if(
+            offsetIndex >= offset.length
+        ) break;
+
+        const arrival =
+            departure +
+            offset[offsetIndex];
+
+        const key =
+            logicalStop(
+                data.stops[i]
+            );
+
+        if(!counterTimes[key]){
+            counterTimes[key] = [];
+        }
+
+        counterTimes[key].push(
+            minutesToTime(arrival)
+        );
+    }
+}
+
+
+let clockwiseTimes = {};
+let counterTimes = {};
+
+
+function rebuildSchedules(){
+
+    const schedule =
+        getSchedule();
+
+    clockwiseTimes =
+        buildStopTimes(
+            schedule.clockwise
+        );
+
+    counterTimes =
+        buildStopTimes(
+            schedule.counterClockwise
+        );
+
+    /*
+       평일에만 17:09 특수 운행 추가
+    */
+
+    if(!isHoliday()){
+        addSpecialCounterClockwise();
+    }
+}
+
+
+function getTimes(direction,stop){
+
+    const key =
+        logicalStop(stop);
+
+    const source =
+        direction === "clockwise"
+            ? clockwiseTimes
+            : counterTimes;
+
+    return source[key] || [];
+}
+
+
+/* =========================================================
+   다음 버스
+========================================================= */
+
+function getNextBuses(direction,stop){
+
+    const times =
+        getTimes(direction,stop);
+
+    const now =
+        currentMinutes();
+
+    return times
+        .map(time => {
+
+            let minutes =
+                timeToMinutes(time);
+
+            /*
+               24:xx는 현재 날짜의 다음날로 간주.
+            */
+
+            if(
+                minutes < 1440 &&
+                minutes < now
+            ){
+                return null;
+            }
+
+            return {
+                time,
+                diff: minutes - now
+            };
+
+        })
+        .filter(Boolean)
+        .sort(
+            (a,b) =>
+                a.diff - b.diff
+        );
+}
+
+
+function formatRemaining(minutes){
+
+    if(minutes <= 0)
+        return "지금 출발";
+
+    if(minutes < 60)
+        return `${minutes}분 후`;
 
     const h =
         Math.floor(minutes / 60);
@@ -1463,276 +1218,368 @@ function formatTimeFromMinutes(minutes) {
     const m =
         minutes % 60;
 
-    return (
-        String(h).padStart(2,"0") +
-        ":" +
-        String(m).padStart(2,"0")
-    );
-
+    return m === 0
+        ? `${h}시간 후`
+        : `${h}시간 ${m}분 후`;
 }
 
 
-/* ======================================================
-   운행표 선택
-====================================================== */
+/* =========================================================
+   정류장 목록
+========================================================= */
 
-function getSchedule() {
-
-    return isHoliday()
-        ? timetable.holiday
-        : timetable.weekday;
-
-}
-
-
-/* ======================================================
-   정류장 시간표 생성
-====================================================== */
-
-function buildStopSchedule(
-    direction,
-    stop
-) {
+function getAllStops(){
 
     const schedule =
-        getSchedule()[direction];
+        getSchedule();
 
-    if (!schedule) {
+    const set =
+        new Set();
 
-        return [];
+    [
+        schedule.clockwise,
+        schedule.counterClockwise
+    ].forEach(data => {
 
-    }
+        if(!data) return;
 
-    const index =
-        schedule.stops.findIndex(
-            s =>
-                displayStopName(s)
-                === displayStopName(stop)
-        );
+        data.stops.forEach(stop => {
 
-    if (index === -1) {
+            /*
+               출발/도착 표기는 검색 목록에서 제외하고
+               실제 정류장명만 사용.
+            */
 
-        return [];
+            const clean =
+                stop
+                    .replace("(출발)","")
+                    .replace("(도착)","")
+                    .trim();
 
-    }
+            set.add(
+                displayStop(clean)
+            );
 
-    /*
-       데이터의 offset 개수와
-       정류장 개수가 다를 경우를 대비.
+        });
 
-       제공된 표의 마지막 도착 offset은
-       실제 예시 기준으로 보정한다.
-    */
+    });
 
-    let offset =
-        schedule.offsets[index];
-
-    if (
-        offset === undefined
-    ) {
-
-        /*
-           마지막 도착 정류장이
-           실제 예시에서 확인 가능한 경우
-           마지막 offset을 사용.
-        */
-
-        offset =
-            schedule.offsets[
-                schedule.offsets.length - 1
-            ];
-
-    }
-
-    return schedule.departures
-        .map(
-            departure => {
-
-                const start =
-                    timeToMinutes(
-                        departure
-                    );
-
-                return {
-
-                    time:
-                        formatTimeFromMinutes(
-                            start + offset
-                        ),
-
-                    absolute:
-                        start + offset
-
-                };
-
-            }
-        );
-
+    return [...set].sort(
+        (a,b) =>
+            a.localeCompare(
+                b,
+                "ko"
+            )
+    );
 }
 
 
-/* ======================================================
-   11비 BX 추가 운행
-====================================================== */
+/* =========================================================
+   초성 검색
+========================================================= */
 
-function addExtraBX(
-    direction,
-    stop,
-    buses
-) {
+const CHOSUNG = [
+    "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ",
+    "ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ",
+    "ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"
+];
 
-    if (
-        direction !== "counterClockwise"
-    ) {
 
-        return buses;
+function getChosung(text){
 
-    }
+    let result = "";
 
-    if (
-        displayStopName(stop)
-        !== "11비 BX"
-    ) {
+    for(const char of text){
 
-        return buses;
+        const code =
+            char.charCodeAt(0) - 0xAC00;
 
-    }
+        if(
+            code >= 0 &&
+            code <= 11171
+        ){
 
-    extraCounterBX.forEach(
-        time => {
+            const index =
+                Math.floor(
+                    code / 588
+                );
 
-            buses.push({
+            result +=
+                CHOSUNG[index];
 
-                time,
-                absolute:
-                    timeToMinutes(time),
-                extra: true
+        }else{
 
-            });
+            result += char;
 
         }
+    }
+
+    return result;
+}
+
+
+function normalize(text){
+
+    return text
+        .toLowerCase()
+        .replace(/\s+/g,"")
+        .trim();
+}
+
+
+function matchesStop(stop,query){
+
+    if(!query) return true;
+
+    const target =
+        normalize(stop);
+
+    const search =
+        normalize(query);
+
+    if(target.includes(search))
+        return true;
+
+    const targetCho =
+        getChosung(target);
+
+    const searchCho =
+        getChosung(search);
+
+    return targetCho.includes(searchCho);
+}
+
+
+/* =========================================================
+   검색 목록
+========================================================= */
+
+function renderStops(){
+
+    const input =
+        document.getElementById("search");
+
+    const query =
+        input.value;
+
+    const list =
+        document.getElementById("stopList");
+
+    const stops =
+        getAllStops()
+        .filter(
+            stop =>
+                matchesStop(
+                    stop,
+                    query
+                )
+        );
+
+    list.innerHTML = "";
+
+    if(!stops.length){
+
+        list.innerHTML =
+            `<div class="noResult">
+                검색 결과가 없습니다.
+            </div>`;
+
+        return;
+    }
+
+    stops.forEach(stop => {
+
+        const item =
+            document.createElement("div");
+
+        item.className = "stop";
+        item.textContent = stop;
+
+        item.addEventListener(
+            "click",
+            () => selectStop(stop)
+        );
+
+        list.appendChild(item);
+
+    });
+}
+
+
+/* =========================================================
+   정류장 선택
+========================================================= */
+
+function selectStop(stop){
+
+    selectedStop = stop;
+
+    document.getElementById(
+        "selectedName"
+    ).textContent = stop;
+
+    document.getElementById(
+        "selectedCard"
+    ).style.display = "block";
+
+    document.getElementById(
+        "search"
+    ).value = "";
+
+    document.getElementById(
+        "stopList"
+    ).innerHTML = "";
+
+    updateSelectedButton();
+
+    renderSelectedResults();
+
+    document.getElementById(
+        "selectedCard"
+    ).scrollIntoView({
+        behavior:"smooth",
+        block:"nearest"
+    });
+}
+
+
+/* =========================================================
+   즐겨찾기
+========================================================= */
+
+const FAVORITE_KEY =
+    "favoriteStops";
+
+
+function getFavorites(){
+
+    try{
+
+        const saved =
+            JSON.parse(
+                localStorage.getItem(
+                    FAVORITE_KEY
+                )
+            );
+
+        if(Array.isArray(saved))
+            return saved;
+
+    }catch(e){}
+
+    /*
+       이전 버전의 단일 즐겨찾기 호환
+    */
+
+    const old =
+        localStorage.getItem(
+            "favoriteStop"
+        );
+
+    return old ? [old] : [];
+}
+
+
+function saveFavorites(list){
+
+    localStorage.setItem(
+        FAVORITE_KEY,
+        JSON.stringify(list)
     );
 
-    return buses;
+    /*
+       이전 버전 키 제거
+    */
 
+    localStorage.removeItem(
+        "favoriteStop"
+    );
 }
 
 
-/* ======================================================
-   다음 버스
-====================================================== */
+function isFavorite(stop){
 
-function getNextBuses(
-    direction,
-    stop
-) {
-
-    let buses =
-        buildStopSchedule(
-            direction,
-            stop
-        );
-
-    buses =
-        addExtraBX(
-            direction,
-            stop,
-            buses
-        );
-
-    const now =
-        currentMinutes();
-
-    return buses
-
-        .map(
-            bus => {
-
-                let diff =
-                    bus.absolute - now;
-
-                /*
-                   24시 이후 운행은
-                   오늘 밤 운행으로 처리.
-                */
-
-                if (
-                    diff < 0
-                ) {
-
-                    return null;
-
-                }
-
-                return {
-
-                    ...bus,
-                    diff
-
-                };
-
-            }
-        )
-
-        .filter(Boolean)
-
-        .sort(
-            (a,b) =>
-                a.diff - b.diff
-        );
-
+    return getFavorites()
+        .includes(stop);
 }
 
 
-/* ======================================================
-   남은 시간
-====================================================== */
+function toggleFavorite(stop){
 
-function formatRemaining(
-    minutes
-) {
+    let favorites =
+        getFavorites();
 
-    if (minutes <= 0) {
+    if(favorites.includes(stop)){
 
-        return "지금 출발";
+        favorites =
+            favorites.filter(
+                x => x !== stop
+            );
 
+        if(
+            expandedFavorite === stop
+        ){
+            expandedFavorite = null;
+        }
+
+    }else{
+
+        favorites.push(stop);
     }
 
-    if (minutes < 60) {
+    saveFavorites(favorites);
 
-        return `${minutes}분 후`;
+    updateSelectedButton();
 
-    }
-
-    const h =
-        Math.floor(
-            minutes / 60
-        );
-
-    const m =
-        minutes % 60;
-
-    if (m === 0) {
-
-        return `${h}시간 후`;
-
-    }
-
-    return `${h}시간 ${m}분 후`;
-
+    renderFavorites();
 }
 
 
-/* ======================================================
-   방향 카드
-====================================================== */
+function updateSelectedButton(){
+
+    const button =
+        document.getElementById(
+            "favoriteButton"
+        );
+
+    if(!selectedStop) return;
+
+    const saved =
+        isFavorite(selectedStop);
+
+    button.textContent =
+        saved
+            ? "★ 즐겨찾기 해제"
+            : "⭐ 즐겨찾기 추가";
+
+    button.classList.toggle(
+        "saved",
+        saved
+    );
+}
+
+
+function toggleFavoriteDetails(stop){
+
+    expandedFavorite =
+        expandedFavorite === stop
+            ? null
+            : stop;
+
+    renderFavorites();
+}
+
+
+/* =========================================================
+   방향 상세 카드
+========================================================= */
 
 function createDirectionCard(
-    title,
-    direction,
     stop,
+    direction,
+    title,
     counter = false
-) {
+){
 
     const buses =
         getNextBuses(
@@ -1746,13 +1593,11 @@ function createDirectionCard(
     card.className =
         "directionCard";
 
-
     const titleDiv =
         document.createElement("div");
 
     titleDiv.className =
         "directionTitle";
-
 
     const dot =
         document.createElement("div");
@@ -1762,7 +1607,6 @@ function createDirectionCard(
             ? "directionDot counter"
             : "directionDot";
 
-
     titleDiv.appendChild(dot);
 
     titleDiv.appendChild(
@@ -1771,8 +1615,7 @@ function createDirectionCard(
 
     card.appendChild(titleDiv);
 
-
-    if (!buses.length) {
+    if(!buses.length){
 
         const empty =
             document.createElement("div");
@@ -1786,13 +1629,10 @@ function createDirectionCard(
         card.appendChild(empty);
 
         return card;
-
     }
-
 
     const next =
         buses[0];
-
 
     const time =
         document.createElement("div");
@@ -1807,7 +1647,6 @@ function createDirectionCard(
 
     card.appendChild(time);
 
-
     const after =
         document.createElement("div");
 
@@ -1817,10 +1656,11 @@ function createDirectionCard(
             : "after";
 
     after.innerHTML =
-        `<span>${formatRemaining(next.diff)}</span>`;
+        `<span>${formatRemaining(
+            next.diff
+        )}</span>`;
 
     card.appendChild(after);
-
 
     const small =
         document.createElement("div");
@@ -1828,275 +1668,57 @@ function createDirectionCard(
     small.className =
         "smallTimes";
 
+    buses.slice(1,3).forEach(
+        (bus,index) => {
 
-    buses
-        .slice(1,3)
-        .forEach(
-            (bus,index) => {
+            const box =
+                document.createElement("div");
 
-                const box =
-                    document.createElement("div");
+            box.className =
+                "smallTime";
 
-                box.className =
-                    "smallTime";
+            box.innerHTML = `
+                <div class="smallTimeLabel">
+                    ${index + 2}번째 버스
+                </div>
+                <div class="smallTimeValue">
+                    ${bus.time}
+                </div>
+            `;
 
-                box.innerHTML = `
-
-                    <div class="smallTimeLabel">
-                        ${index + 2}번째 버스
-                    </div>
-
-                    <div class="smallTimeValue">
-                        ${bus.time}
-                    </div>
-
-                `;
-
-                small.appendChild(box);
-
-            }
-        );
-
+            small.appendChild(box);
+        }
+    );
 
     card.appendChild(small);
 
     return card;
-
 }
 
 
-/* ======================================================
-   상세 시간표
-====================================================== */
+/* =========================================================
+   가장 빠른 버스
+========================================================= */
 
-function createDetail(
-    stop
-) {
+function getFastest(direction,stop){
 
-    const wrapper =
-        document.createElement("div");
-
-    wrapper.className =
-        "favoriteDetailInner";
-
-
-    wrapper.appendChild(
-
-        createDirectionCard(
-            "↻ 시계방향",
-            "clockwise",
-            stop,
-            false
-        )
-
-    );
-
-
-    wrapper.appendChild(
-
-        createDirectionCard(
-            "↺ 반시계방향",
-            "counterClockwise",
-            stop,
-            true
-        )
-
-    );
-
-
-    return wrapper;
-
-}
-
-
-/* ======================================================
-   즐겨찾기 저장
-====================================================== */
-
-function getFavorites() {
-
-    try {
-
-        const data =
-            JSON.parse(
-                localStorage.getItem(
-                    "favoriteStops"
-                ) || "[]"
-            );
-
-        if (
-            Array.isArray(data)
-        ) {
-
-            return data;
-
-        }
-
-    }
-    catch(e) {}
-
-    return [];
-
-}
-
-
-function saveFavorites(
-    favorites
-) {
-
-    localStorage.setItem(
-        "favoriteStops",
-        JSON.stringify(favorites)
-    );
-
-}
-
-
-/* ======================================================
-   즐겨찾기 여부
-====================================================== */
-
-function isFavorite(
-    stop
-) {
-
-    return getFavorites()
-        .includes(stop);
-
-}
-
-
-/* ======================================================
-   즐겨찾기 추가
-====================================================== */
-
-function addFavorite(
-    stop
-) {
-
-    const favorites =
-        getFavorites();
-
-    if (
-        !favorites.includes(stop)
-    ) {
-
-        favorites.push(stop);
-
-        saveFavorites(
-            favorites
-        );
-
-        showToast(
-            "⭐ 즐겨찾기에 추가했습니다."
-        );
-
-    }
-
-    updateFavoriteList();
-    updateSelectedButton();
-
-}
-
-
-/* ======================================================
-   즐겨찾기 삭제
-====================================================== */
-
-function deleteFavorite(
-    stop
-) {
-
-    const favorites =
-        getFavorites()
-        .filter(
-            item =>
-                item !== stop
-        );
-
-    saveFavorites(
-        favorites
-    );
-
-    expandedFavorites.delete(stop);
-
-    updateFavoriteList();
-    updateSelectedButton();
-
-    showToast(
-        "즐겨찾기에서 삭제했습니다."
-    );
-
-}
-
-
-/* ======================================================
-   선택 정류장 즐겨찾기 토글
-====================================================== */
-
-function toggleSelectedFavorite() {
-
-    if (!selectedStop) {
-
-        return;
-
-    }
-
-    if (
-        isFavorite(selectedStop)
-    ) {
-
-        deleteFavorite(
-            selectedStop
-        );
-
-    }
-    else {
-
-        addFavorite(
-            selectedStop
-        );
-
-    }
-
-}
-
-
-/* ======================================================
-   즐겨찾기 요약
-====================================================== */
-
-function getFavoriteSummary(
-    stop
-) {
-
-    const clockwise =
+    const buses =
         getNextBuses(
-            "clockwise",
+            direction,
             stop
-        )[0];
+        );
 
-    const counter =
-        getNextBuses(
-            "counterClockwise",
-            stop
-        )[0];
-
-    return {
-
-        clockwise,
-        counter
-
-    };
-
+    return buses.length
+        ? buses[0]
+        : null;
 }
 
 
-/* ======================================================
-   즐겨찾기 목록 렌더링
-====================================================== */
+/* =========================================================
+   즐겨찾기 렌더링
+========================================================= */
 
-function updateFavoriteList() {
+function renderFavorites(){
 
     const list =
         document.getElementById(
@@ -2108,580 +1730,213 @@ function updateFavoriteList() {
 
     list.innerHTML = "";
 
-
-    if (!favorites.length) {
+    if(!favorites.length){
 
         list.innerHTML = `
-
             <div class="empty">
-
-                자주 이용하는 정류장을<br>
-                아래에서 즐겨찾기로 추가해주세요.
-
+                즐겨찾기한 정류장이 없습니다.<br>
+                아래에서 정류장을 검색해 추가해주세요.
             </div>
-
         `;
 
         return;
-
     }
 
+    favorites.forEach(stop => {
 
-    favorites.forEach(
-        stop => {
+        const item =
+            document.createElement("div");
 
-            const item =
-                document.createElement(
-                    "div"
-                );
+        item.className =
+            "favoriteItem";
 
-            item.className =
-                "favoriteItem";
-
-
-            const main =
-                document.createElement(
-                    "button"
-                );
-
-            main.className =
-                "favoriteMain";
-
-
-            const top =
-                document.createElement(
-                    "div"
-                );
-
-            top.className =
-                "favoriteTop";
-
-
-            const name =
-                document.createElement(
-                    "div"
-                );
-
-            name.className =
-                "favoriteStopName";
-
-            name.textContent =
-                displayStopName(stop);
-
-
-            const deleteBtn =
-                document.createElement(
-                    "button"
-                );
-
-            deleteBtn.className =
-                "favoriteDelete";
-
-            deleteBtn.textContent =
-                "×";
-
-
-            deleteBtn.onclick =
-                function(event) {
-
-                    event.stopPropagation();
-
-                    deleteFavorite(
-                        stop
-                    );
-
-                };
-
-
-            top.appendChild(name);
-            top.appendChild(deleteBtn);
-
-            main.appendChild(top);
-
-
-            const times =
-                document.createElement(
-                    "div"
-                );
-
-            times.className =
-                "favoriteTimes";
-
-
-            const summary =
-                getFavoriteSummary(
-                    stop
-                );
-
-
-            times.appendChild(
-
-                createFavoriteTime(
-                    "↻ 시계방향",
-                    summary.clockwise,
-                    false
-                )
-
-            );
-
-
-            times.appendChild(
-
-                createFavoriteTime(
-                    "↺ 반시계방향",
-                    summary.counter,
-                    true
-                )
-
-            );
-
-
-            main.appendChild(times);
-
-
-            main.onclick =
-                function() {
-
-                    toggleFavoriteDetail(
-                        stop,
-                        item
-                    );
-
-                };
-
-
-            item.appendChild(main);
-
-
-            if (
-                expandedFavorites.has(stop)
-            ) {
-
-                const detail =
-                    document.createElement(
-                        "div"
-                    );
-
-                detail.className =
-                    "favoriteDetail";
-
-                detail.appendChild(
-                    createDetail(stop)
-                );
-
-                item.appendChild(detail);
-
-            }
-
-
-            list.appendChild(item);
-
+        if(
+            expandedFavorite === stop
+        ){
+            item.classList.add("open");
         }
-    );
 
+        const clockwise =
+            getFastest(
+                "clockwise",
+                stop
+            );
+
+        const counter =
+            getFastest(
+                "counterClockwise",
+                stop
+            );
+
+        const summary =
+            document.createElement("button");
+
+        summary.className =
+            "favoriteSummary";
+
+        summary.innerHTML = `
+            <div style="min-width:0;flex:1">
+
+                <div class="favoriteStopName">
+                    ${stop}
+                </div>
+
+                <div class="favoriteNext">
+
+                    <div class="nextDirection">
+
+                        <div class="nextDirectionLabel">
+                            ↻ 시계방향
+                        </div>
+
+                        <div class="nextDirectionTime clockwise">
+                            ${
+                                clockwise
+                                    ? clockwise.time
+                                    : "운행 종료"
+                            }
+                        </div>
+
+                    </div>
+
+                    <div class="nextDirection">
+
+                        <div class="nextDirectionLabel">
+                            ↺ 반시계방향
+                        </div>
+
+                        <div class="nextDirectionTime counter">
+                            ${
+                                counter
+                                    ? counter.time
+                                    : "운행 종료"
+                            }
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="chevron">
+                ▼
+            </div>
+        `;
+
+        summary.addEventListener(
+            "click",
+            () =>
+                toggleFavoriteDetails(
+                    stop
+                )
+        );
+
+        item.appendChild(summary);
+
+
+        const detail =
+            document.createElement("div");
+
+        detail.className =
+            "detail";
+
+        detail.appendChild(
+            createDirectionCard(
+                stop,
+                "clockwise",
+                "↻ 시계방향"
+            )
+        );
+
+        detail.appendChild(
+            createDirectionCard(
+                stop,
+                "counterClockwise",
+                "↺ 반시계방향",
+                true
+            )
+        );
+
+        item.appendChild(detail);
+
+        list.appendChild(item);
+
+    });
 }
 
 
-/* ======================================================
-   즐겨찾기 시간 박스
-====================================================== */
+/* =========================================================
+   검색 정류장 상세
+========================================================= */
 
-function createFavoriteTime(
-    label,
-    bus,
-    counter
-) {
+function renderSelectedResults(){
 
     const box =
-        document.createElement(
-            "div"
-        );
-
-    box.className =
-        "favoriteDirection";
-
-
-    const labelDiv =
-        document.createElement(
-            "div"
-        );
-
-    labelDiv.className =
-        "favoriteDirectionLabel";
-
-    labelDiv.textContent =
-        label;
-
-
-    const timeDiv =
-        document.createElement(
-            "div"
-        );
-
-    timeDiv.className =
-        "favoriteDirectionTime " +
-        (
-            counter
-                ? "counter"
-                : "clockwise"
-        );
-
-
-    if (bus) {
-
-        timeDiv.textContent =
-            bus.time;
-
-    }
-    else {
-
-        timeDiv.textContent =
-            "운행 종료";
-
-        timeDiv.style.color =
-            "#98a2b3";
-
-    }
-
-
-    box.appendChild(labelDiv);
-    box.appendChild(timeDiv);
-
-    return box;
-
-}
-
-
-/* ======================================================
-   즐겨찾기 상세 펼치기
-====================================================== */
-
-function toggleFavoriteDetail(
-    stop,
-    item
-) {
-
-    if (
-        expandedFavorites.has(stop)
-    ) {
-
-        expandedFavorites.delete(stop);
-
-    }
-    else {
-
-        expandedFavorites.add(stop);
-
-    }
-
-    updateFavoriteList();
-
-}
-
-
-/* ======================================================
-   정류장 목록
-====================================================== */
-
-function getAllStops() {
-
-    const schedule =
-        getSchedule();
-
-    const stops =
-        new Map();
-
-
-    [
-        schedule.clockwise,
-        schedule.counterClockwise
-    ]
-    .forEach(
-        direction => {
-
-            if (!direction) {
-
-                return;
-
-            }
-
-            direction.stops
-                .forEach(
-                    stop => {
-
-                        const name =
-                            displayStopName(
-                                stop
-                            );
-
-                        /*
-                           도착/출발 표시는
-                           검색 목록에서는 제거.
-
-                           단, 실제 표시 이름은
-                           일반 정류장 이름으로 통일.
-                        */
-
-                        const clean =
-                            name
-                                .replace(
-                                    "(출발)",
-                                    ""
-                                )
-                                .replace(
-                                    "(도착)",
-                                    ""
-                                )
-                                .trim();
-
-                        if (
-                            !stops.has(clean)
-                        ) {
-
-                            stops.set(
-                                clean,
-                                clean
-                            );
-
-                        }
-
-                    }
-                );
-
-        }
-    );
-
-
-    return [
-        ...stops.values()
-    ];
-
-}
-
-
-/* ======================================================
-   검색 결과
-====================================================== */
-
-function renderStops() {
-
-    const keyword =
         document.getElementById(
-            "search"
-        ).value;
-
-
-    const stops =
-        getAllStops()
-        .filter(
-            stop =>
-                matchesSearch(
-                    stop,
-                    keyword
-                )
+            "selectedResults"
         );
 
+    if(!selectedStop){
 
-    const list =
-        document.getElementById(
-            "stopList"
-        );
-
-    list.innerHTML = "";
-
-
-    if (!stops.length) {
-
-        list.innerHTML = `
-
-            <div class="noSearchResult">
-
-                검색 결과가 없습니다.
-
-            </div>
-
-        `;
+        box.innerHTML = "";
 
         return;
-
     }
 
+    box.innerHTML = "";
 
-    stops.forEach(
-        stop => {
-
-            const item =
-                document.createElement(
-                    "div"
-                );
-
-            item.className =
-                "stop";
-
-            item.textContent =
-                stop;
-
-
-            item.onclick =
-                () =>
-                    selectStop(stop);
-
-
-            list.appendChild(item);
-
-        }
-    );
-
-}
-
-
-/* ======================================================
-   정류장 선택
-====================================================== */
-
-function selectStop(
-    stop
-) {
-
-    selectedStop =
-        displayStopName(stop);
-
-
-    document.getElementById(
-        "selectedName"
-    ).textContent =
-        selectedStop;
-
-
-    document.getElementById(
-        "selectedCard"
-    ).style.display =
-        "block";
-
-
-    document.getElementById(
-        "search"
-    ).value =
-        "";
-
-
-    document.getElementById(
-        "stopList"
-    ).innerHTML =
-        "";
-
-
-    updateSelectedButton();
-
-
-    /*
-       선택한 정류장을 바로
-       즐겨찾기에 자동 추가하지 않는다.
-
-       사용자가 버튼을 눌러 추가한다.
-    */
-
-    document
-        .getElementById(
-            "selectedCard"
+    box.appendChild(
+        createDirectionCard(
+            selectedStop,
+            "clockwise",
+            "↻ 시계방향"
         )
-        .scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
+    );
 
+    box.appendChild(
+        createDirectionCard(
+            selectedStop,
+            "counterClockwise",
+            "↺ 반시계방향",
+            true
+        )
+    );
 }
 
 
-/* ======================================================
-   선택 버튼 상태
-====================================================== */
-
-function updateSelectedButton() {
-
-    if (!selectedStop) {
-
-        return;
-
-    }
-
-    const button =
-        document.getElementById(
-            "favoriteButton"
-        );
-
-    if (
-        isFavorite(selectedStop)
-    ) {
-
-        button.textContent =
-            "★ 즐겨찾기에서 삭제";
-
-        button.classList.add(
-            "saved"
-        );
-
-    }
-    else {
-
-        button.textContent =
-            "⭐ 이 정류장을 즐겨찾기로 설정";
-
-        button.classList.remove(
-            "saved"
-        );
-
-    }
-
-}
-
-
-/* ======================================================
+/* =========================================================
    시계
-====================================================== */
+========================================================= */
 
-function updateClock() {
+function updateClock(){
 
     const d =
         new Date();
-
 
     const h =
         String(
             d.getHours()
         ).padStart(2,"0");
 
-
     const m =
         String(
             d.getMinutes()
         ).padStart(2,"0");
-
 
     const s =
         String(
             d.getSeconds()
         ).padStart(2,"0");
 
-
     document.getElementById(
         "clock"
     ).textContent =
         `${h}:${m}:${s}`;
 
-
     const days = [
-
-        "일",
-        "월",
-        "화",
-        "수",
-        "목",
-        "금",
-        "토"
-
+        "일","월","화","수","목","금","토"
     ];
-
 
     document.getElementById(
         "date"
@@ -2691,10 +1946,8 @@ function updateClock() {
         `${d.getDate()}일 ` +
         `(${days[d.getDay()]})`;
 
-
     const holiday =
         isHoliday();
-
 
     document.getElementById(
         "dayBadge"
@@ -2703,7 +1956,6 @@ function updateClock() {
             ? "휴무일 시간표"
             : "평일 시간표";
 
-
     document.getElementById(
         "dayText"
     ).textContent =
@@ -2711,79 +1963,82 @@ function updateClock() {
             ? "오늘은 휴무일 시간표를 사용합니다."
             : "오늘은 평일 시간표를 사용합니다.";
 
-
     /*
-       시간이 바뀌면
-       즐겨찾기의 가장 빠른 버스도 갱신
+       분이 바뀌었을 때만 시간표를 다시 계산.
+       매초 전체 DOM을 다시 만드는 것을 방지.
     */
 
-    updateFavoriteList();
+    const currentKey =
+        `${dateKey()}-${d.getHours()}-${d.getMinutes()}`;
 
-    updateSelectedButton();
+    if(
+        updateClock.lastKey !== currentKey
+    ){
 
+        updateClock.lastKey =
+            currentKey;
+
+        rebuildSchedules();
+
+        renderFavorites();
+
+        if(selectedStop){
+            renderSelectedResults();
+        }
+    }
 }
 
 
-/* ======================================================
-   토스트
-====================================================== */
+/* =========================================================
+   이벤트
+========================================================= */
 
-let toastTimer = null;
-
-
-function showToast(
-    message
-) {
-
-    const toast =
-        document.getElementById(
-            "toast"
-        );
-
-    toast.textContent =
-        message;
-
-    toast.classList.add(
-        "show"
+document
+    .getElementById("search")
+    .addEventListener(
+        "focus",
+        renderStops
     );
 
-
-    clearTimeout(
-        toastTimer
+document
+    .getElementById("search")
+    .addEventListener(
+        "input",
+        renderStops
     );
 
+document
+    .getElementById("favoriteButton")
+    .addEventListener(
+        "click",
+        () => {
 
-    toastTimer =
-        setTimeout(
-            () => {
-
-                toast.classList.remove(
-                    "show"
+            if(selectedStop){
+                toggleFavorite(
+                    selectedStop
                 );
+            }
 
-            },
-            1800
-        );
-
-}
+        }
+    );
 
 
-/* ======================================================
-   시작
-====================================================== */
+/* =========================================================
+   초기화
+========================================================= */
+
+rebuildSchedules();
 
 renderStops();
 
-updateFavoriteList();
+renderFavorites();
 
 updateClock();
-
 
 setInterval(
     updateClock,
     1000
 );
-
 
 </script>
 
