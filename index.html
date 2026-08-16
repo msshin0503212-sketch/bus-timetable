@@ -547,37 +547,11 @@ button{
 
 <section class="card">
 
-    <div class="supportTitle">
+    <div class="supportTitle" id="supportTitle">
         외출 복귀 지원 버스
     </div>
 
-    <div class="supportBus">
-        <span>
-            <span class="supportTime">21:00</span>
-            1정문
-        </span>
-
-        <span>→</span>
-
-        <span>
-            <span class="supportTime">21:10</span>
-            방촌문
-        </span>
-    </div>
-
-    <div class="supportBus">
-        <span>
-            <span class="supportTime">21:30</span>
-            1정문
-        </span>
-
-        <span>→</span>
-
-        <span>
-            <span class="supportTime">21:40</span>
-            방촌문
-        </span>
-    </div>
+    <div id="supportBusList"></div>
 
 </section>
 
@@ -2574,8 +2548,83 @@ function renderSelectedResults(){
         )
     );
 }
+/* =========================================================
+   외출 복귀 지원 버스
+========================================================= */
+
+function renderSupportBuses(){
+
+    const list =
+        document.getElementById(
+            "supportBusList"
+        );
+
+    const title =
+        document.getElementById(
+            "supportTitle"
+        );
+
+    if(!list || !title) return;
+
+    const holiday =
+        isHoliday();
+
+    /*
+       현재 적용 중인 시간표 종류를
+       제목에도 표시
+    */
+
+    title.textContent =
+        holiday
+            ? "휴무일 외출 복귀 지원 버스"
+            : "평일 외출 복귀 지원 버스";
 
 
+    const buses = holiday
+        ? [
+            ["20:50", "21:00"],
+            ["21:10", "21:20"]
+        ]
+        : [
+            ["20:00", "20:10"],
+            ["21:30", "21:40"]
+        ];
+
+
+    list.innerHTML = "";
+
+
+    buses.forEach(
+        ([departure, arrival]) => {
+
+            const item =
+                document.createElement("div");
+
+            item.className =
+                "supportBus";
+
+            item.innerHTML = `
+                <span>
+                    <span class="supportTime">
+                        ${departure}
+                    </span>
+                    1정문
+                </span>
+
+                <span>→</span>
+
+                <span>
+                    <span class="supportTime">
+                        ${arrival}
+                    </span>
+                    방촌문
+                </span>
+            `;
+
+            list.appendChild(item);
+        }
+    );
+}
 /* =========================================================
    시계
 ========================================================= */
@@ -2677,6 +2726,8 @@ function updateClock(){
 
         renderFavorites();
 
+        renderSupportBuses();
+
 
         if(selectedStop){
 
@@ -2735,6 +2786,8 @@ rebuildSchedules();
 renderStops();
 
 renderFavorites();
+
+renderSupportBuses();
 
 updateClock();
 
