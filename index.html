@@ -1437,41 +1437,107 @@ const TIMETABLE = {
 
 /* =========================================================
    외출 복귀 지원 버스
-
-   평일:
-   20:00 / 21:30 1정문 출발
-
-   휴무일:
-   20:50 / 21:10 1정문 출발
 ========================================================= */
 
-const SUPPORT_BUSES = {
+const supportBusSchedule = {
 
-    weekday:[
+    // 평일
+    weekday: [
         {
-            departure:"20:00",
-            arrival:"20:10"
+            departure: "21:30",
+            arrival: "21:40",
+            from: "1정문",
+            to: "방촌문",
+            direction: "counterClockwise"
         },
         {
-            departure:"21:30",
-            arrival:"21:40"
+            departure: "21:30",
+            arrival: "21:40",
+            from: "방촌문",
+            to: "1정문",
+            direction: "clockwise"
         }
     ],
 
-    holiday:[
+    // 휴무일
+    holiday: [
         {
-            departure:"20:50",
-            arrival:"21:00"
+            departure: "20:50",
+            arrival: "21:00",
+            from: "1정문",
+            to: "방촌문",
+            direction: "counterClockwise"
         },
         {
-            departure:"21:10",
-            arrival:"21:20"
+            departure: "21:05",
+            arrival: "21:15",
+            from: "방촌문",
+            to: "1정문",
+            direction: "clockwise"
+        },
+        {
+            departure: "21:10",
+            arrival: "21:20",
+            from: "1정문",
+            to: "방촌문",
+            direction: "counterClockwise"
         }
     ]
-
 };
 
 
+function getSupportBuses(){
+
+    return isHoliday()
+        ? supportBusSchedule.holiday
+        : supportBusSchedule.weekday;
+}
+
+
+function renderSupportBus(){
+
+    const holiday = isHoliday();
+
+    const title =
+        document.getElementById("supportTitle");
+
+    const list =
+        document.getElementById("supportBusList");
+
+    title.textContent = holiday
+        ? "휴무일 외출 복귀 지원 버스"
+        : "평일 외출 복귀 지원 버스";
+
+    list.innerHTML = "";
+
+    getSupportBuses().forEach(bus => {
+
+        const row = document.createElement("div");
+
+        row.className = "supportBus";
+
+        row.innerHTML = `
+            <span>
+                <span class="supportTime">
+                    ${bus.departure}
+                </span>
+                ${bus.from}
+            </span>
+
+            <span>→</span>
+
+            <span>
+                <span class="supportTime">
+                    ${bus.arrival}
+                </span>
+                ${bus.to}
+            </span>
+        `;
+
+        list.appendChild(row);
+
+    });
+}
 /* =========================================================
    시간표 데이터 검증
 ========================================================= */
