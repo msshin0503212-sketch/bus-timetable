@@ -154,7 +154,7 @@ button:focus-visible{
 
 .mapTabs{
     display:grid;
-    grid-template-columns:1fr 1fr 1fr;
+    grid-template-columns:1fr 1fr;
     gap:7px;
     margin-top:15px;
 }
@@ -890,16 +890,10 @@ button:focus-visible{
 
     <div class="mapTabs">
 
-        <button
-            type="button"
-            class="mapTab active"
-            data-filter="all">
-            전체
-        </button>
 
         <button
             type="button"
-            class="mapTab"
+            class="mapTab active"
             data-filter="clockwise">
             ↻ 시계방향
         </button>
@@ -1930,7 +1924,7 @@ const state = {
 
     selectedStop:null,
 
-    mapFilter:"all",
+    mapFilter:"clockwise",
 
     mapViews:new Map(),
 
@@ -2986,7 +2980,7 @@ function getTripStatus(trip,now){
 
 function routeX(index,total,width){
 
-    const padding = 14;
+    const padding = 31;
 
     return (
 
@@ -3039,7 +3033,7 @@ function createRouteTrack(
 
         360,
 
-        (total - 1) * 62 + 28
+        (total - 1) * 62 + 62
     );
 
 
@@ -3680,20 +3674,10 @@ function renderMap(now = Date.now()){
     state.mapViews = new Map();
 
 
-    const directions = (
+    const directions = [
 
-        state.mapFilter === "all"
-
-            ? [
-
-                "clockwise",
-
-                "counterClockwise"
-            ]
-
-            : [state.mapFilter]
-    );
-
+        state.mapFilter
+    ];
 
     directions.forEach(direction => {
 
