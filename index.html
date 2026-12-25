@@ -2,37 +2,34 @@
 <html lang="ko">
 
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
->
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2563eb">
 
 <title>🚌 버스 시간표</title>
 
 <style>
 
-/* =========================================================
-   기본 설정
-========================================================= */
-
 *{
     box-sizing:border-box;
     -webkit-tap-highlight-color:transparent;
 }
 
-[hidden]{
-    display:none !important;
+:root{
+    --blue:#2563eb;
+    --purple:#8b5cf6;
+    --text:#172033;
+    --sub:#667085;
+    --light:#98a2b3;
+    --background:#f3f6fa;
+    --card:#ffffff;
+    --border:#e4e9f1;
 }
 
 body{
     margin:0;
-    background:#f3f6fa;
-    color:#172033;
+    background:var(--background);
+    color:var(--text);
     font-family:
         -apple-system,
         BlinkMacSystemFont,
@@ -41,12 +38,18 @@ body{
         sans-serif;
 }
 
-button,input{
+button,
+input{
     font-family:inherit;
 }
 
 button{
     cursor:pointer;
+}
+
+button:focus-visible{
+    outline:3px solid rgba(37,99,235,.25);
+    outline-offset:2px;
 }
 
 .app{
@@ -55,23 +58,10 @@ button{
     margin:auto;
 }
 
-.content{
-    padding:16px;
-}
-
-
-/* =========================================================
-   헤더
-========================================================= */
-
 .header{
-    padding:28px 20px 25px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
     color:#fff;
-    background:linear-gradient(
-        135deg,
-        #2563eb,
-        #1d4ed8
-    );
+    padding:28px 20px 25px;
     border-radius:0 0 26px 26px;
 }
 
@@ -83,7 +73,7 @@ button{
 .subtitle{
     margin-top:5px;
     font-size:13px;
-    opacity:.82;
+    opacity:.85;
 }
 
 .clock{
@@ -91,6 +81,7 @@ button{
     font-size:38px;
     font-weight:900;
     letter-spacing:-1px;
+    font-variant-numeric:tabular-nums;
 }
 
 .date{
@@ -99,24 +90,17 @@ button{
     opacity:.85;
 }
 
-
-/* =========================================================
-   공통 카드
-========================================================= */
-
-.card{
-    padding:17px;
-    margin-bottom:13px;
-    background:#fff;
-    border-radius:19px;
-    box-shadow:0 3px 15px rgba(0,0,0,.05);
+.content{
+    padding:16px;
 }
 
-.label{
-    margin-bottom:9px;
-    color:#667085;
-    font-size:13px;
-    font-weight:700;
+.card{
+    background:var(--card);
+    border-radius:20px;
+    padding:17px;
+    margin-bottom:13px;
+    box-shadow:0 3px 15px rgba(0,0,0,.05);
+    min-width:0;
 }
 
 .cardTitle{
@@ -124,222 +108,305 @@ button{
     font-weight:900;
 }
 
+.cardSubtitle{
+    margin-top:5px;
+    font-size:12px;
+    color:var(--light);
+    line-height:1.5;
+}
+
+.label{
+    font-size:13px;
+    font-weight:700;
+    color:var(--sub);
+    margin-bottom:9px;
+}
+
 .dayBadge{
     display:inline-block;
-    padding:5px 9px;
-    border-radius:8px;
+    padding:6px 10px;
+    border-radius:9px;
     background:#eff6ff;
-    color:#2563eb;
+    color:var(--blue);
     font-size:12px;
     font-weight:800;
 }
 
+.dayBadge.holiday{
+    background:#f3edff;
+    color:var(--purple);
+}
+
 .dayText{
-    margin-top:8px;
+    margin-top:9px;
     font-size:14px;
+    line-height:1.6;
 }
 
 
-/* =========================================================
+/* =========================================
    버스 위치
-========================================================= */
+========================================= */
 
-.routeTitle{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:17px;
-    font-weight:900;
+.mapCard{
+    overflow:hidden;
 }
 
-.routeHint{
-    margin-top:5px;
-    color:#98a2b3;
-    font-size:11px;
-    line-height:1.5;
-}
-
-.routeTabs{
+.mapTabs{
     display:grid;
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:1fr 1fr 1fr;
     gap:7px;
-    margin-top:13px;
+    margin-top:15px;
 }
 
-.routeTab{
-    border:1px solid #e4e7ec;
-    border-radius:10px;
-    padding:10px;
+.mapTab{
+    border:1px solid var(--border);
     background:#f8fafc;
-    color:#667085;
+    color:var(--sub);
+    border-radius:12px;
+    padding:12px 5px;
     font-size:13px;
     font-weight:800;
 }
 
-.routeTab.active.clockwise{
-    border-color:#2563eb;
+.mapTab.active{
+    border-color:var(--blue);
     background:#eff6ff;
-    color:#2563eb;
+    color:var(--blue);
 }
 
-.routeTab.active.counterClockwise{
-    border-color:#8b5cf6;
-    background:#f5f0ff;
-    color:#8b5cf6;
-}
-
-.routeMeta{
-    margin-top:12px;
-    color:#667085;
-    font-size:12px;
-}
-
-.routeScroll{
-    margin-top:8px;
-    overflow-x:auto;
-    overflow-y:hidden;
-    border-radius:13px;
-    background:#f8fafc;
-    scrollbar-width:thin;
-}
-
-.routeCanvas{
-    position:relative;
-    height:158px;
-    min-width:760px;
-}
-
-.routeLine{
-    position:absolute;
-    top:76px;
-    left:46px;
-    right:46px;
-    height:4px;
-    border-radius:10px;
-    background:#d0d5dd;
-}
-
-.routeLine.counter{
-    background:#ddd6fe;
-}
-
-.routeStop{
-    position:absolute;
-    top:88px;
-    width:86px;
-    transform:translateX(-50%);
-    text-align:center;
-    color:#475467;
-    font-size:11px;
-    font-weight:700;
-    line-height:1.35;
-}
-
-.routeStop::before{
-    content:"";
-    position:absolute;
-    top:-15px;
-    left:50%;
-    width:10px;
-    height:10px;
-    transform:translateX(-50%);
-    border:2px solid #2563eb;
-    border-radius:50%;
-    background:#fff;
-}
-
-.routeStop.counter::before{
-    border-color:#8b5cf6;
-}
-
-.routeStop.start{
-    color:#2563eb;
-    font-weight:900;
-}
-
-.routeStop.start.counter{
-    color:#8b5cf6;
-}
-
-.routeStop.start::before{
-    background:#2563eb;
-}
-
-.routeStop.start.counter::before{
-    background:#8b5cf6;
-}
-
-.busMarker{
-    position:absolute;
-    top:4px;
-    z-index:2;
-    width:92px;
-    transform:translateX(-50%);
-    text-align:center;
-    transition:left .9s linear;
-    pointer-events:none;
-}
-
-.busMarker:nth-child(even){
-    top:24px;
-}
-
-.busIcon{
-    display:block;
-    font-size:28px;
-    line-height:1;
-    filter:drop-shadow(
-        0 2px 2px rgba(0,0,0,.15)
-    );
-}
-
-.busMarkerLabel{
-    display:inline-block;
-    margin-top:3px;
-    padding:3px 5px;
-    border-radius:6px;
-    background:#2563eb;
-    color:#fff;
-    font-size:10px;
-    font-weight:800;
-    white-space:nowrap;
-}
-
-.busMarker.counter .busMarkerLabel{
-    background:#8b5cf6;
-}
-
-.routeLiveList{
-    margin-top:10px;
-}
-
-.routeLiveItem{
+.mapSummary{
+    margin-top:11px;
     padding:10px 12px;
-    margin-top:6px;
-    border-radius:10px;
+    border-radius:11px;
     background:#f6f8fb;
+    color:var(--sub);
     font-size:12px;
     line-height:1.5;
 }
 
-.routeLiveItem strong{
-    color:#2563eb;
+.routeTrack{
+    margin-top:13px;
+    padding:13px;
+    background:#f7f9fc;
+    border:1px solid #edf0f5;
+    border-radius:16px;
+    min-width:0;
+    overflow:hidden;
 }
 
-.routeLiveItem.counter strong{
-    color:#8b5cf6;
-}
-
-
-/* =========================================================
-   즐겨찾기
-========================================================= */
-
-.favoriteHeader{
+.routeTop{
     display:flex;
     align-items:center;
     justify-content:space-between;
+    gap:8px;
+    margin-bottom:10px;
 }
+
+.routeName{
+    font-size:14px;
+    font-weight:900;
+}
+
+.routeName.clockwise{
+    color:var(--blue);
+}
+
+.routeName.counterClockwise{
+    color:var(--purple);
+}
+
+.routeCount{
+    font-size:11px;
+    color:var(--sub);
+    text-align:right;
+}
+
+.routeViewport{
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    border-radius:10px;
+    scrollbar-width:thin;
+    overscroll-behavior-x:contain;
+}
+
+.routeCanvas{
+    position:relative;
+    min-width:100%;
+}
+
+.routeLine{
+    position:absolute;
+    left:14px;
+    right:14px;
+    height:4px;
+    border-radius:10px;
+    background:#cbd5e1;
+}
+
+.stopDot{
+    position:absolute;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#fff;
+    border:2px solid #94a3b8;
+    transform:translate(-50%,-50%);
+}
+
+.stopDot.terminal{
+    width:12px;
+    height:12px;
+    border:3px solid var(--blue);
+}
+
+.routeTrack.counterClockwise
+.stopDot.terminal{
+    border-color:var(--purple);
+}
+
+.stopLabel{
+    position:absolute;
+    width:62px;
+    transform:translateX(-50%);
+    text-align:center;
+    font-size:10px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--sub);
+    word-break:keep-all;
+}
+
+.busMarker{
+    position:absolute;
+    width:34px;
+    height:34px;
+    padding:0;
+    border:0;
+    border-radius:11px;
+    background:var(--blue);
+    color:#fff;
+    display:grid;
+    place-items:center;
+    font-size:20px;
+    transform:translateX(-50%);
+    box-shadow:0 3px 8px rgba(37,99,235,.28);
+    transition:left 1s linear, top .2s;
+    z-index:3;
+}
+
+.routeTrack.counterClockwise
+.busMarker{
+    background:var(--purple);
+    box-shadow:0 3px 8px rgba(139,92,246,.28);
+}
+
+.busMarker.support{
+    background:#f59e0b !important;
+    box-shadow:0 3px 8px rgba(245,158,11,.3) !important;
+}
+
+.markerNumber{
+    position:absolute;
+    right:-5px;
+    top:-5px;
+    width:16px;
+    height:16px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#fff;
+    color:#172033;
+    border:1px solid #d8dee8;
+    font-size:9px;
+    font-weight:900;
+}
+
+.routeScrollHint{
+    margin-top:5px;
+    color:var(--light);
+    font-size:10px;
+    text-align:right;
+}
+
+.routeEmpty{
+    padding:10px 5px 3px;
+    text-align:center;
+    color:var(--sub);
+    font-size:12px;
+    line-height:1.6;
+}
+
+.activeBusList{
+    display:grid;
+    gap:7px;
+    margin-top:10px;
+}
+
+.activeBusRow{
+    background:#fff;
+    border:1px solid #e9edf4;
+    border-radius:11px;
+    padding:10px;
+}
+
+.activeBusTop{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+}
+
+.activeBusType{
+    font-size:12px;
+    font-weight:900;
+}
+
+.activeBusDeparture{
+    font-size:11px;
+    color:var(--sub);
+}
+
+.activeBusRoute{
+    margin-top:5px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.activeBusNext{
+    margin-top:4px;
+    font-size:11px;
+    color:var(--sub);
+}
+
+.progressBar{
+    height:4px;
+    margin-top:8px;
+    border-radius:5px;
+    background:#edf1f6;
+    overflow:hidden;
+}
+
+.progressFill{
+    height:100%;
+    border-radius:5px;
+    background:var(--blue);
+}
+
+.routeTrack.counterClockwise
+.progressFill{
+    background:var(--purple);
+}
+
+.progressFill.support{
+    background:#f59e0b !important;
+}
+
+
+/* =========================================
+   즐겨찾기
+========================================= */
 
 .favoriteTitle{
     display:flex;
@@ -349,37 +416,37 @@ button{
 }
 
 .favoriteTitleMain{
-    color:#667085;
     font-size:13px;
-    font-weight:800;
+    font-weight:900;
+    color:var(--sub);
 }
 
 .favoriteHint{
-    color:#98a2b3;
     font-size:11px;
+    color:var(--light);
 }
 
 .favoriteList{
-    margin-top:13px;
+    margin-top:12px;
 }
 
 .favoriteItem{
+    background:#f6f8fb;
+    border-radius:15px;
     margin-top:9px;
     overflow:hidden;
-    border-radius:15px;
-    background:#f6f8fb;
 }
 
 .favoriteSummary{
-    display:flex;
     width:100%;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:14px;
-    border:none;
+    border:0;
     background:transparent;
     text-align:left;
+    padding:13px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:9px;
 }
 
 .favoriteSummary:active{
@@ -395,38 +462,38 @@ button{
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:7px;
-    margin-top:6px;
+    margin-top:7px;
 }
 
 .nextDirection{
-    padding:9px;
-    border-radius:10px;
     background:#fff;
+    border-radius:10px;
+    padding:9px;
 }
 
 .nextDirectionLabel{
-    color:#667085;
     font-size:10px;
+    color:var(--sub);
 }
 
 .nextDirectionTime{
-    margin-top:2px;
+    margin-top:3px;
     font-size:19px;
     font-weight:900;
+    font-variant-numeric:tabular-nums;
 }
 
-.clockwiseColor{
-    color:#2563eb;
+.nextDirectionTime.clockwise{
+    color:var(--blue);
 }
 
-.counterColor{
-    color:#8b5cf6;
+.nextDirectionTime.counterClockwise{
+    color:var(--purple);
 }
 
 .chevron{
-    flex:none;
-    color:#98a2b3;
-    font-size:18px;
+    color:var(--light);
+    font-size:16px;
     transition:transform .2s;
 }
 
@@ -444,15 +511,16 @@ button{
 }
 
 
-/* =========================================================
-   방향별 버스 정보
-========================================================= */
+/* =========================================
+   버스 상세 시간
+========================================= */
 
 .directionCard{
     margin-top:9px;
     padding:13px;
-    border-radius:14px;
     background:#fff;
+    border:1px solid #edf0f5;
+    border-radius:14px;
 }
 
 .directionTitle{
@@ -467,45 +535,37 @@ button{
     width:9px;
     height:9px;
     border-radius:50%;
-    background:#2563eb;
+    background:var(--blue);
 }
 
-.directionDot.counter{
-    background:#8b5cf6;
+.directionCard.counterClockwise
+.directionDot{
+    background:var(--purple);
 }
 
 .busTime{
-    margin-top:6px;
-    color:#2563eb;
+    margin-top:7px;
     font-size:35px;
     font-weight:900;
-    letter-spacing:-2px;
+    color:var(--blue);
+    letter-spacing:-1.5px;
+    font-variant-numeric:tabular-nums;
 }
 
-.busTime.counter{
-    color:#8b5cf6;
+.directionCard.counterClockwise
+.busTime{
+    color:var(--purple);
 }
 
 .after{
-    color:#2563eb;
-    font-size:14px;
-    font-weight:700;
+    font-size:13px;
+    font-weight:800;
+    color:var(--blue);
 }
 
-.after.counter{
-    color:#8b5cf6;
-}
-
-.busTag{
-    display:inline-block;
-    margin-left:5px;
-    padding:3px 6px;
-    border-radius:6px;
-    background:#eef2f7;
-    color:#667085;
-    font-size:10px;
-    font-weight:700;
-    vertical-align:middle;
+.directionCard.counterClockwise
+.after{
+    color:var(--purple);
 }
 
 .smallTimes{
@@ -515,27 +575,32 @@ button{
     margin-top:11px;
 }
 
+.smallTimes:empty{
+    display:none;
+}
+
 .smallTime{
-    padding:8px;
-    border-radius:9px;
     background:#f6f8fb;
+    border-radius:9px;
+    padding:8px;
 }
 
 .smallTimeLabel{
-    color:#667085;
     font-size:10px;
+    color:var(--sub);
 }
 
 .smallTimeValue{
-    margin-top:2px;
+    margin-top:3px;
     font-size:16px;
-    font-weight:800;
+    font-weight:900;
+    font-variant-numeric:tabular-nums;
 }
 
 
-/* =========================================================
+/* =========================================
    검색
-========================================================= */
+========================================= */
 
 .searchWrap{
     position:relative;
@@ -544,41 +609,47 @@ button{
 .search{
     width:100%;
     height:51px;
-    padding:0 14px;
     border:1px solid #d8dee8;
     border-radius:13px;
-    outline:none;
+    padding:0 14px;
     font-size:16px;
+    outline:none;
+    background:#fff;
 }
 
 .search:focus{
-    border-color:#2563eb;
+    border-color:var(--blue);
     box-shadow:0 0 0 3px rgba(37,99,235,.08);
 }
 
 .searchHint{
     margin-top:7px;
-    color:#98a2b3;
+    color:var(--light);
     font-size:11px;
+    line-height:1.5;
 }
 
 .stopList{
-    max-height:270px;
     margin-top:8px;
+    max-height:270px;
     overflow-y:auto;
     border-radius:12px;
 }
 
+.stopList[hidden]{
+    display:none;
+}
+
 .stop{
-    display:block;
     width:100%;
-    padding:13px 14px;
-    border:none;
+    display:block;
+    border:0;
     border-bottom:1px solid #edf0f4;
     background:#f8fafc;
-    color:#172033;
+    padding:13px 14px;
     text-align:left;
-    font-size:15px;
+    font-size:14px;
+    color:var(--text);
 }
 
 .stop:last-child{
@@ -589,23 +660,20 @@ button{
     background:#eaf1ff;
 }
 
-.noResult{
-    padding:15px;
-    color:#98a2b3;
-    text-align:center;
-    font-size:13px;
+
+/* =========================================
+   선택 정류장
+========================================= */
+
+.selectedCard[hidden]{
+    display:none;
 }
-
-
-/* =========================================================
-   선택한 정류장
-========================================================= */
 
 .selectedHeader{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:8px;
+    gap:9px;
 }
 
 .selectedName{
@@ -615,13 +683,13 @@ button{
 
 .setFavorite{
     flex:none;
-    padding:10px 13px;
     border:none;
     border-radius:11px;
-    background:#2563eb;
+    padding:10px 12px;
+    background:var(--blue);
     color:#fff;
-    font-size:13px;
-    font-weight:700;
+    font-size:12px;
+    font-weight:800;
 }
 
 .setFavorite.saved{
@@ -633,156 +701,141 @@ button{
     margin-top:12px;
 }
 
-.selectedResults .directionCard{
-    background:#f8fafc;
-}
 
-
-/* =========================================================
+/* =========================================
    외출 복귀 지원 버스
-========================================================= */
+========================================= */
 
-const supportBusSchedule = {
+.supportList{
+    display:grid;
+    gap:9px;
+    margin-top:13px;
+}
 
-    // 평일
-    weekday: [
-        {
-            departure: "21:30",
-            arrival: "21:40",
-            from: "1정문",
-            to: "방촌문",
-            direction: "counterClockwise"
-        },
-        {
-            departure: "21:30",
-            arrival: "21:40",
-            from: "방촌문",
-            to: "1정문",
-            direction: "clockwise"
-        }
-    ],
+.supportRow{
+    display:grid;
+    grid-template-columns:
+        minmax(0,1fr)
+        58px
+        minmax(0,1fr);
+    align-items:center;
+    gap:7px;
+    padding:13px 11px;
+    border:1px solid #e7ecf4;
+    border-radius:14px;
+    background:#f6f8fb;
+}
 
-    // 휴무일
-    holiday: [
-        {
-            departure: "20:50",
-            arrival: "21:00",
-            from: "1정문",
-            to: "방촌문",
-            direction: "counterClockwise"
-        },
-        {
-            departure: "21:05",
-            arrival: "21:15",
-            from: "방촌문",
-            to: "1정문",
-            direction: "clockwise"
-        },
-        {
-            departure: "21:10",
-            arrival: "21:20",
-            from: "1정문",
-            to: "방촌문",
-            direction: "counterClockwise"
-        }
-    ]
-};
+.supportEndpoint{
+    min-width:0;
+}
 
+.supportEndpoint:last-child{
+    text-align:right;
+}
 
-function getSupportBuses(){
+.supportTime{
+    font-size:20px;
+    font-weight:900;
+    color:var(--blue);
+    font-variant-numeric:tabular-nums;
+}
 
-    return isHoliday()
-        ? supportBusSchedule.holiday
-        : supportBusSchedule.weekday;
+.supportPlace{
+    margin-top:4px;
+    font-size:13px;
+    font-weight:800;
+}
+
+.supportMiddle{
+    text-align:center;
+}
+
+.supportArrow{
+    font-size:19px;
+    font-weight:900;
+    color:var(--sub);
+}
+
+.supportDirection{
+    margin-top:3px;
+    font-size:9px;
+    font-weight:800;
+    color:var(--sub);
+    white-space:nowrap;
 }
 
 
-function renderSupportBus(){
-
-    const holiday = isHoliday();
-
-    const title =
-        document.getElementById("supportTitle");
-
-    const list =
-        document.getElementById("supportBusList");
-
-    title.textContent = holiday
-        ? "휴무일 외출 복귀 지원 버스"
-        : "평일 외출 복귀 지원 버스";
-
-    list.innerHTML = "";
-
-    getSupportBuses().forEach(bus => {
-
-        const row = document.createElement("div");
-
-        row.className = "supportBus";
-
-        row.innerHTML = `
-            <span>
-                <span class="supportTime">
-                    ${bus.departure}
-                </span>
-                ${bus.from}
-            </span>
-
-            <span>→</span>
-
-            <span>
-                <span class="supportTime">
-                    ${bus.arrival}
-                </span>
-                ${bus.to}
-            </span>
-        `;
-
-        list.appendChild(row);
-
-    });
-}
-
-
-/* =========================================================
+/* =========================================
    안내
-========================================================= */
+========================================= */
 
 .infoText{
     margin-top:10px;
-    color:#667085;
-    font-size:14px;
-    line-height:1.75;
+    color:var(--sub);
+    font-size:13px;
+    line-height:1.8;
 }
 
 .empty{
-    padding:17px 5px;
-    color:#667085;
     text-align:center;
-    font-size:14px;
-    line-height:1.6;
+    color:var(--sub);
+    font-size:13px;
+    line-height:1.7;
+    padding:16px 5px;
 }
 
+.noResult{
+    padding:15px;
+    text-align:center;
+    color:var(--light);
+    font-size:13px;
+}
 
-/* =========================================================
-   PC 화면
-========================================================= */
+.footerNote{
+    padding:0 8px 18px;
+    text-align:center;
+    color:var(--light);
+    font-size:10px;
+    line-height:1.6;
+}
 
 @media(min-width:600px){
 
     .app{
         margin-top:20px;
         margin-bottom:20px;
-        overflow:hidden;
         border-radius:25px;
+        overflow:hidden;
         box-shadow:0 10px 40px rgba(0,0,0,.08);
     }
+}
 
+@media(max-width:380px){
+
+    .content{
+        padding:12px;
+    }
+
+    .card{
+        padding:14px;
+    }
+
+    .supportTime{
+        font-size:18px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+        transition:none !important;
+        scroll-behavior:auto !important;
+    }
 }
 
 </style>
-
 </head>
-
 
 <body>
 
@@ -795,7 +848,7 @@ function renderSupportBus(){
     </div>
 
     <div class="subtitle">
-        현재 시각 기준 다음 버스
+        시간표 기준 다음 버스
     </div>
 
     <div class="clock" id="clock">
@@ -810,7 +863,7 @@ function renderSupportBus(){
 <main class="content">
 
 
-<!-- 오늘의 시간표 -->
+<!-- 오늘 시간표 -->
 
 <section class="card">
 
@@ -825,53 +878,44 @@ function renderSupportBus(){
 
 <!-- 버스 위치 -->
 
-<section class="card">
+<section class="card mapCard">
 
-    <div class="routeTitle">
+    <div class="cardTitle">
         🚌 버스 위치
     </div>
 
-    <div class="routeHint">
+    <div class="cardSubtitle">
         GPS가 아닌 시간표 기준 예상 위치입니다.
     </div>
 
-    <div class="routeTabs">
+    <div class="mapTabs">
 
         <button
-            class="routeTab clockwise active"
-            data-direction="clockwise"
-            aria-pressed="true"
-        >
+            type="button"
+            class="mapTab active"
+            data-filter="all">
+            전체
+        </button>
+
+        <button
+            type="button"
+            class="mapTab"
+            data-filter="clockwise">
             ↻ 시계방향
         </button>
 
         <button
-            class="routeTab counterClockwise"
-            data-direction="counterClockwise"
-            aria-pressed="false"
-        >
+            type="button"
+            class="mapTab"
+            data-filter="counterClockwise">
             ↺ 반시계방향
         </button>
 
     </div>
 
-    <div class="routeMeta" id="routeMeta"></div>
+    <div class="mapSummary" id="mapSummary"></div>
 
-    <div class="routeScroll" id="routeScroll">
-
-        <div class="routeCanvas" id="routeCanvas">
-
-            <div class="routeLine" id="routeLine"></div>
-
-            <div id="routeStops"></div>
-
-            <div id="routeMarkers"></div>
-
-        </div>
-
-    </div>
-
-    <div class="routeLiveList" id="routeLiveList"></div>
+    <div id="mapRoutes"></div>
 
 </section>
 
@@ -880,28 +924,24 @@ function renderSupportBus(){
 
 <section class="card">
 
-    <div class="favoriteHeader">
+    <div class="favoriteTitle">
 
-        <div class="favoriteTitle">
+        <span class="favoriteTitleMain">
+            ⭐ 즐겨찾기 정류장
+        </span>
 
-            <span class="favoriteTitleMain">
-                ⭐ 즐겨찾기 정류장
-            </span>
-
-            <span class="favoriteHint">
-                클릭 시 펼쳐져 추가 정보를 제공합니다
-            </span>
-
-        </div>
+        <span class="favoriteHint">
+            클릭 시 펼쳐져 추가 정보를 제공합니다
+        </span>
 
     </div>
 
-    <div class="favoriteList" id="favoriteList"></div>
+    <div id="favoriteList" class="favoriteList"></div>
 
 </section>
 
 
-<!-- 검색 -->
+<!-- 정류장 검색 -->
 
 <section class="card">
 
@@ -912,23 +952,22 @@ function renderSupportBus(){
     <div class="searchWrap" id="searchWrap">
 
         <input
-            class="search"
             id="search"
+            class="search"
             type="search"
             placeholder="🔍 정류장 이름 또는 초성 검색"
             autocomplete="off"
-            spellcheck="false"
-        >
+            spellcheck="false">
 
         <div class="searchHint">
             예: 수송대대 → ㅅㅅㄷㄷ · 띄어쓰기 무시
         </div>
 
         <div
-            class="stopList"
             id="stopList"
-            hidden
-        ></div>
+            class="stopList"
+            hidden>
+        </div>
 
     </div>
 
@@ -938,10 +977,9 @@ function renderSupportBus(){
 <!-- 검색 결과 -->
 
 <section
-    class="card"
+    class="card selectedCard"
     id="selectedCard"
-    hidden
->
+    hidden>
 
     <div class="selectedHeader">
 
@@ -953,37 +991,49 @@ function renderSupportBus(){
 
             <div
                 class="selectedName"
-                id="selectedName"
-            ></div>
+                id="selectedName">
+            </div>
 
         </div>
 
         <button
+            type="button"
             class="setFavorite"
-            id="favoriteButton"
-        >
+            id="favoriteButton">
             ⭐ 즐겨찾기 추가
         </button>
 
     </div>
 
     <div
-        class="selectedResults"
         id="selectedResults"
-    ></div>
+        class="selectedResults">
+    </div>
 
 </section>
 
+
+<!-- 외출 복귀 지원 버스 -->
 
 <section class="card">
 
-    <div class="supportTitle" id="supportTitle">
+    <div
+        class="cardTitle"
+        id="supportTitle">
         외출 복귀 지원 버스
     </div>
 
-    <div id="supportBusList"></div>
+    <div class="cardSubtitle">
+        일반 순환버스와 별도로 운행합니다.
+    </div>
+
+    <div
+        id="supportList"
+        class="supportList">
+    </div>
 
 </section>
+
 
 <!-- 이용 안내 -->
 
@@ -995,220 +1045,53 @@ function renderSupportBus(){
 
     <div class="infoText">
 
-        ① 정류장을 검색하여 즐겨찾기에 추가할 수 있습니다.<br>
+        ① 자주 이용하는 정류장을 검색하여
+        즐겨찾기에 추가할 수 있습니다.<br>
 
-        ② 즐겨찾기에서는 방향별 가장 빠른 버스를 확인할 수 있습니다.<br>
+        ② 즐겨찾기에서는 방향별 가장 빠른
+        버스 시간을 확인할 수 있습니다.<br>
 
-        ③ 즐겨찾기 정류장을 누르면 다음 버스와 이후 시간표가 표시됩니다.<br>
+        ③ 즐겨찾기 정류장을 누르면
+        이후 버스 시간표를 펼쳐 볼 수 있습니다.<br>
 
-        ④ 버스 위치는 GPS가 아닌 시간표 기반 예상 위치입니다.<br>
+        ④ 검색한 정류장은 즐겨찾기 여부와
+        관계없이 확인할 수 있습니다.<br>
 
-        ⑤ 전투휴무 및 재충전일은 반영되지 않습니다.
+        ⑤ 전투휴무 및 재충전일은 반영되지 않습니다.<br>
+
+        ⑥ 버스 위치는 GPS가 아닌
+        시간표를 이용한 예상 위치입니다.
 
     </div>
 
 </section>
 
 
-</main>
+<div class="footerNote">
 
+    공휴일 자동 반영: 2026~2028년<br>
+    2028년 공휴일은 발표 전 달력 자료 기준
+
+</div>
+
+</main>
 </div>
 
 
 <script>
 
 /* =========================================================
-   기본 유틸
+   1. 기본 시간표
 ========================================================= */
 
-const $ = id => document.getElementById(id);
-
-const DIRECTIONS = [
-    "clockwise",
-    "counterClockwise"
-];
-
-function toMinutes(time){
-
-    const [hour, minute] =
-        time.split(":").map(Number);
-
-    return hour * 60 + minute;
-}
-
-function fromMinutes(total){
-
-    const hour =
-        Math.floor(total / 60);
-
-    const minute =
-        total % 60;
-
-    return (
-        String(hour).padStart(2,"0") +
-        ":" +
-        String(minute).padStart(2,"0")
-    );
-}
-
-function dateKey(date = new Date()){
-
-    return [
-        date.getFullYear(),
-        String(date.getMonth()+1).padStart(2,"0"),
-        String(date.getDate()).padStart(2,"0")
-    ].join("-");
-}
-
-function addDays(date, days){
-
-    return new Date(
-        date.getFullYear(),
-        date.getMonth(),
-        date.getDate() + days
-    );
-}
-
-function escapeHTML(value){
-
-    return String(value)
-        .replaceAll("&","&amp;")
-        .replaceAll("<","&lt;")
-        .replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;")
-        .replaceAll("'","&#039;");
-}
-
-
-/* =========================================================
-   공휴일
-
-   2026~2027년 반영.
-   이후 설·추석·대체공휴일·선거일 등은
-   EXTRA_HOLIDAYS에 추가하면 됨.
-========================================================= */
-
-const FIXED_HOLIDAYS = new Set([
-
-    "01-01",
-    "03-01",
-    "05-01",
-    "05-05",
-    "06-06",
-    "07-17",
-    "08-15",
-    "10-03",
-    "10-09",
-    "12-25"
-
-]);
-
-const EXTRA_HOLIDAYS = new Set([
-
-    // 2026년
-
-    "2026-02-16",
-    "2026-02-17",
-    "2026-02-18",
-    "2026-03-02",
-    "2026-05-24",
-    "2026-05-25",
-    "2026-06-03",
-    "2026-08-17",
-    "2026-09-24",
-    "2026-09-25",
-    "2026-09-26",
-    "2026-10-05",
-
-    // 2027년
-
-    "2027-02-06",
-    "2027-02-07",
-    "2027-02-08",
-    "2027-02-09",
-    "2027-05-03",
-    "2027-05-13",
-    "2027-07-19",
-    "2027-08-16",
-    "2027-09-14",
-    "2027-09-15",
-    "2027-09-16",
-    "2027-10-04",
-    "2027-10-11",
-    "2027-12-27"
-
-]);
-
-function isHoliday(date = new Date()){
-
-    const day =
-        date.getDay();
-
-    const key =
-        dateKey(date);
-
-    const monthDay =
-        key.slice(5);
-
-    return (
-        day === 0 ||
-        day === 6 ||
-        FIXED_HOLIDAYS.has(monthDay) ||
-        EXTRA_HOLIDAYS.has(key)
-    );
-}
-
-
-/* =========================================================
-   정류장 통합 이름
-========================================================= */
-
-const ALIASES = {
-
-    "새마음회관":
-        "새마음회관(종합보급창)",
-
-    "종합보급창":
-        "새마음회관(종합보급창)",
-
-    "BTL 주차장":
-        "BTL 주차장(BTL102동)",
-
-    "BTL 102동":
-        "BTL 주차장(BTL102동)",
-
-    "국궁장":
-        "국궁장 입구"
-
-};
-
-function logicalStop(name){
-
-    const clean =
-        String(name)
-            .replace(/\((출발|도착)\)/g,"")
-            .trim();
-
-    return ALIASES[clean] || clean;
-}
-
-
-/* =========================================================
-   시간표 데이터
-========================================================= */
-
-const TIMETABLE = {
+const ROUTES = {
 
     weekday: {
 
         clockwise: {
 
-            id:"weekday-clockwise",
-
-            direction:"clockwise",
-
-            stops:[
-                "관사 33동",
+            stops: [
+                "관사 33동(출발)",
                 "관사 31동",
                 "관사 3동",
                 "관사 30동",
@@ -1237,10 +1120,10 @@ const TIMETABLE = {
                 "관사 30동",
                 "관사 3동",
                 "관사 31동",
-                "관사 33동"
+                "관사 33동(도착)"
             ],
 
-            departures:[
+            departures: [
                 "06:20","06:50","07:20","07:50",
                 "08:40","11:00","11:30","11:50",
                 "12:20","12:40","13:30","14:20",
@@ -1250,28 +1133,18 @@ const TIMETABLE = {
                 "23:20","24:00"
             ],
 
-            /*
-               35 → 36 → 37 → 38 복구.
-               정류장 30개, offset 30개.
-            */
-
-            offsets:[
+            offsets: [
                 0,1,2,3,4,6,7,8,9,10,
                 12,15,16,17,18,19,20,21,22,24,
                 27,29,30,32,33,34,35,36,37,38
             ]
-
         },
 
 
         counterClockwise: {
 
-            id:"weekday-counterClockwise",
-
-            direction:"counterClockwise",
-
-            stops:[
-                "방촌문",
+            stops: [
+                "방촌문(출발)",
                 "국궁장 입구",
                 "군수사 BOQ",
                 "새마음회관",
@@ -1300,10 +1173,10 @@ const TIMETABLE = {
                 "대공 방어대",
                 "110SQ",
                 "110정비중대",
-                "방촌문"
+                "방촌문(도착)"
             ],
 
-            departures:[
+            departures: [
                 "06:20","06:50","07:20","07:40",
                 "08:00","08:50","10:50","11:10",
                 "11:30","12:00","12:30","13:30",
@@ -1311,14 +1184,12 @@ const TIMETABLE = {
                 "18:10","18:50","19:30","20:10"
             ],
 
-            offsets:[
+            offsets: [
                 0,2,3,4,5,7,8,9,10,11,
                 12,13,14,15,16,17,19,21,22,24,
                 26,27,29,30,31,32,33,34,35,38
             ]
-
         }
-
     },
 
 
@@ -1326,12 +1197,8 @@ const TIMETABLE = {
 
         clockwise: {
 
-            id:"holiday-clockwise",
-
-            direction:"clockwise",
-
-            stops:[
-                "방촌문",
+            stops: [
+                "방촌문(출발)",
                 "110정비중대",
                 "110SQ",
                 "대공 방어대",
@@ -1360,32 +1227,27 @@ const TIMETABLE = {
                 "새마음회관",
                 "군수사 BOQ",
                 "국궁장",
-                "방촌문"
+                "방촌문(도착)"
             ],
 
-            departures:[
+            departures: [
                 "07:50","10:30","12:30","13:30",
                 "14:30","16:30","17:30","20:00",
                 "21:00","22:00","23:00","24:00"
             ],
 
-            offsets:[
+            offsets: [
                 0,3,4,5,6,7,8,9,10,11,
                 13,15,16,17,18,19,20,21,22,23,
                 24,25,26,27,28,30,31,32,34,35
             ]
-
         },
 
 
         counterClockwise: {
 
-            id:"holiday-counterClockwise",
-
-            direction:"counterClockwise",
-
-            stops:[
-                "방촌문",
+            stops: [
+                "방촌문(출발)",
                 "국궁장 입구",
                 "군수사 BOQ",
                 "새마음회관",
@@ -1414,652 +1276,790 @@ const TIMETABLE = {
                 "대공 방어대",
                 "110SQ",
                 "110정비중대",
-                "방촌문"
+                "방촌문(도착)"
             ],
 
-            departures:[
-                "07:15","08:25","09:30","11:10","11:30",
-                "13:30","15:30","17:00","18:30","19:30"
+            departures: [
+                "07:15","08:25","09:30","11:10",
+                "11:30","13:30","15:30","17:00",
+                "18:30","19:30"
             ],
 
-            offsets:[
+            offsets: [
                 0,1,3,4,5,7,8,9,10,11,
                 12,13,14,15,16,17,18,19,20,22,
                 23,24,26,27,28,29,30,31,32,35
             ]
-
         }
-
     }
-
 };
 
 
 /* =========================================================
-   외출 복귀 지원 버스
+   2. 외출 복귀 지원 버스
 ========================================================= */
 
-const supportBusSchedule = {
+const SUPPORT_BUSES = {
 
-    // 평일
     weekday: [
+
         {
-            departure: "21:30",
-            arrival: "21:40",
-            from: "1정문",
-            to: "방촌문",
-            direction: "counterClockwise"
+            departure:"21:30",
+            arrival:"21:40",
+            from:"1정문",
+            to:"방촌문",
+            direction:"counterClockwise"
         },
+
         {
-            departure: "21:30",
-            arrival: "21:40",
-            from: "방촌문",
-            to: "1정문",
-            direction: "clockwise"
+            departure:"21:30",
+            arrival:"21:40",
+            from:"방촌문",
+            to:"1정문",
+            direction:"clockwise"
         }
     ],
 
-    // 휴무일
+
     holiday: [
+
         {
-            departure: "20:50",
-            arrival: "21:00",
-            from: "1정문",
-            to: "방촌문",
-            direction: "counterClockwise"
+            departure:"20:50",
+            arrival:"21:00",
+            from:"1정문",
+            to:"방촌문",
+            direction:"counterClockwise"
         },
+
         {
-            departure: "21:05",
-            arrival: "21:15",
-            from: "방촌문",
-            to: "1정문",
-            direction: "clockwise"
+            departure:"21:05",
+            arrival:"21:15",
+            from:"방촌문",
+            to:"1정문",
+            direction:"clockwise"
         },
+
         {
-            departure: "21:10",
-            arrival: "21:20",
-            from: "1정문",
-            to: "방촌문",
-            direction: "counterClockwise"
+            departure:"21:10",
+            arrival:"21:20",
+            from:"1정문",
+            to:"방촌문",
+            direction:"counterClockwise"
         }
     ]
 };
 
 
-function getSupportBuses(){
-
-    return isHoliday()
-        ? supportBusSchedule.holiday
-        : supportBusSchedule.weekday;
-}
-
-
-function renderSupportBus(){
-
-    const holiday = isHoliday();
-
-    const title =
-        document.getElementById("supportTitle");
-
-    const list =
-        document.getElementById("supportBusList");
-
-    title.textContent = holiday
-        ? "휴무일 외출 복귀 지원 버스"
-        : "평일 외출 복귀 지원 버스";
-
-    list.innerHTML = "";
-
-    getSupportBuses().forEach(bus => {
-
-        const row = document.createElement("div");
-
-        row.className = "supportBus";
-
-        row.innerHTML = `
-            <span>
-                <span class="supportTime">
-                    ${bus.departure}
-                </span>
-                ${bus.from}
-            </span>
-
-            <span>→</span>
-
-            <span>
-                <span class="supportTime">
-                    ${bus.arrival}
-                </span>
-                ${bus.to}
-            </span>
-        `;
-
-        list.appendChild(row);
-
-    });
-}
 /* =========================================================
-   시간표 데이터 검증
+   3. 정류장 통합 이름
 ========================================================= */
 
-function validateTimetable(){
+const STOP_ALIASES = {
 
-    for(const dayType of Object.keys(TIMETABLE)){
+    "새마음회관":
+        "새마음회관(종합보급창)",
 
-        for(const direction of DIRECTIONS){
+    "종합보급창":
+        "새마음회관(종합보급창)",
 
-            const route =
-                TIMETABLE[dayType][direction];
+    "BTL 주차장":
+        "BTL 주차장(BTL102동)",
+
+    "BTL 102동":
+        "BTL 주차장(BTL102동)"
+};
+
+
+function cleanStop(name){
+
+    return name
+        .replace(/\s*\((출발|도착)\)\s*$/,"")
+        .trim();
+}
+
+
+function canonicalStop(name){
+
+    const clean = cleanStop(name);
+
+    return STOP_ALIASES[clean] || clean;
+}
+
+
+/* =========================================================
+   4. 공휴일
+========================================================= */
+
+const HOLIDAY_DATES = new Set([
+
+    // 2026년
+    "2026-01-01",
+    "2026-02-16","2026-02-17","2026-02-18",
+    "2026-03-01","2026-03-02",
+    "2026-05-01","2026-05-05",
+    "2026-05-24","2026-05-25",
+    "2026-06-03","2026-06-06",
+    "2026-07-17",
+    "2026-08-15","2026-08-17",
+    "2026-09-24","2026-09-25","2026-09-26",
+    "2026-10-03","2026-10-05","2026-10-09",
+    "2026-12-25",
+
+    // 2027년
+    "2027-01-01",
+    "2027-02-06","2027-02-07",
+    "2027-02-08","2027-02-09",
+    "2027-03-01",
+    "2027-05-01","2027-05-03",
+    "2027-05-05","2027-05-13",
+    "2027-06-06",
+    "2027-07-17","2027-07-19",
+    "2027-08-15","2027-08-16",
+    "2027-09-14","2027-09-15","2027-09-16",
+    "2027-10-03","2027-10-04",
+    "2027-10-09","2027-10-11",
+    "2027-12-25","2027-12-27",
+
+    // 2028년
+    "2028-01-01",
+    "2028-01-26","2028-01-27","2028-01-28",
+    "2028-03-01",
+    "2028-04-12",
+    "2028-05-01","2028-05-02","2028-05-05",
+    "2028-06-06",
+    "2028-07-17",
+    "2028-08-15",
+    "2028-10-02","2028-10-03",
+    "2028-10-04","2028-10-05",
+    "2028-10-09",
+    "2028-12-25"
+]);
+
+
+const HOLIDAY_YEARS = new Set([
+    2026,2027,2028
+]);
+
+
+/* =========================================================
+   5. 한국 시각
+========================================================= */
+
+const KOREA_TIME_FORMAT =
+    new Intl.DateTimeFormat("en-CA",{
+
+        timeZone:"Asia/Seoul",
+
+        year:"numeric",
+        month:"2-digit",
+        day:"2-digit",
+
+        hour:"2-digit",
+        minute:"2-digit",
+        second:"2-digit",
+
+        hourCycle:"h23"
+    });
+
+
+function koreaParts(now = Date.now()){
+
+    const result = {};
+
+    KOREA_TIME_FORMAT
+        .formatToParts(new Date(now))
+        .forEach(part => {
+
+            if(part.type !== "literal"){
+                result[part.type] = part.value;
+            }
+        });
+
+    return result;
+}
+
+
+function getDayInfo(offset = 0, now = Date.now()){
+
+    const p = koreaParts(now);
+
+    const utc = Date.UTC(
+        Number(p.year),
+        Number(p.month)-1,
+        Number(p.day)+offset
+    );
+
+    const date = new Date(utc);
+
+    const year = date.getUTCFullYear();
+
+    const month = String(
+        date.getUTCMonth()+1
+    ).padStart(2,"0");
+
+    const day = String(
+        date.getUTCDate()
+    ).padStart(2,"0");
+
+    const key = `${year}-${month}-${day}`;
+
+    const weekday = date.getUTCDay();
+
+    const holiday = (
+        weekday === 0 ||
+        weekday === 6 ||
+        HOLIDAY_DATES.has(key)
+    );
+
+    return {
+
+        year,
+        month,
+        day,
+        key,
+        weekday,
+        holiday,
+
+        base:utc - 9 * 60 * 60 * 1000
+    };
+}
+
+
+function parseTime(time){
+
+    const [hour,minute] =
+        time.split(":").map(Number);
+
+    return hour * 60 + minute;
+}
+
+
+function formatMinute(total){
+
+    const hour = Math.floor(total / 60);
+
+    const minute = total % 60;
+
+    return (
+        String(hour).padStart(2,"0") +
+        ":" +
+        String(minute).padStart(2,"0")
+    );
+}
+
+
+function formatClock(timestamp){
+
+    const date = new Date(
+        timestamp + 9 * 60 * 60 * 1000
+    );
+
+    return (
+
+        String(
+            date.getUTCHours()
+        ).padStart(2,"0") +
+
+        ":" +
+
+        String(
+            date.getUTCMinutes()
+        ).padStart(2,"0")
+    );
+}
+
+
+/* =========================================================
+   6. 시간표 검증
+========================================================= */
+
+Object.values(ROUTES).forEach(schedule => {
+
+    Object.entries(schedule).forEach(
+
+        ([direction,route]) => {
 
             if(
                 route.stops.length !==
                 route.offsets.length
             ){
 
-                console.error(
-                    "정류장과 offset 개수가 다릅니다:",
-                    route.id,
+                console.warn(
+                    "시간표 데이터 개수 불일치",
+                    direction,
                     route.stops.length,
                     route.offsets.length
                 );
-
             }
-
-            if(route.offsets[0] !== 0){
-
-                console.error(
-                    "첫 번째 offset은 0이어야 합니다:",
-                    route.id
-                );
-
-            }
-
         }
-
-    }
-
-}
-
-validateTimetable();
-
-
-/* =========================================================
-   날짜별 시간표 선택
-========================================================= */
-
-function getSchedule(date = new Date()){
-
-    return isHoliday(date)
-        ? TIMETABLE.holiday
-        : TIMETABLE.weekday;
-}
-
-
-/* =========================================================
-   실제 버스 운행 생성
-
-   한 버스 운행을 다음 형태로 변환:
-
-   [
-       { stop, index, at, time },
-       ...
-   ]
-========================================================= */
-
-function makeRun(
-    route,
-    serviceDate,
-    departure,
-    options = {}
-){
-
-    const startIndex =
-        options.startIndex ?? 0;
-
-    const endIndex =
-        options.endIndex ??
-        route.stops.length - 1;
-
-    const indices =
-        options.indices ??
-        Array.from(
-            {
-                length:
-                    endIndex - startIndex + 1
-            },
-            (_, index) =>
-                startIndex + index
-        );
-
-    const relativeOffsets =
-        options.relativeOffsets ??
-        indices.map(
-            index =>
-                route.offsets[index] -
-                route.offsets[indices[0]]
-        );
-
-    const baseDate = new Date(
-        serviceDate.getFullYear(),
-        serviceDate.getMonth(),
-        serviceDate.getDate()
     );
+});
+
+
+/* =========================================================
+   7. 실제 운행 단위 생성
+========================================================= */
+
+function createTrip({
+
+    id,
+    day,
+    direction,
+    route,
+    departure,
+    startIndex = 0,
+    endIndex = route.stops.length - 1,
+    kind = "regular"
+
+}){
 
     const departureMinute =
-        toMinutes(departure);
+        parseTime(departure);
 
-    const points =
-        indices.map((stopIndex,index) => {
+    const startOffset =
+        route.offsets[startIndex];
 
-            const minute =
-                departureMinute +
-                relativeOffsets[index];
+    const points = [];
 
-            return {
+    for(
+        let index = startIndex;
+        index <= endIndex;
+        index++
+    ){
 
-                index:stopIndex,
+        const minute =
+            departureMinute +
+            route.offsets[index] -
+            startOffset;
 
-                stop:logicalStop(
-                    route.stops[stopIndex]
-                ),
+        points.push({
 
-                minute,
+            index,
+            minute,
 
-                time:fromMinutes(minute),
+            time:
+                day.base +
+                minute * 60000,
 
-                at:
-                    baseDate.getTime() +
-                    minute * 60000
-
-            };
-
+            name:
+                canonicalStop(
+                    route.stops[index]
+                )
         });
+    }
 
     return {
 
+        id,
+        day,
+        direction,
         route,
-
-        direction:route.direction,
-
-        serviceKey:dateKey(serviceDate),
-
-        departure,
-
-        tag:options.tag || "",
-
+        kind,
         points
-
     };
+}
 
+
+function findRouteIndex(route,name,start = 0){
+
+    const target =
+        canonicalStop(name);
+
+    return route.stops.findIndex(
+
+        (stop,index) =>
+
+            index >= start &&
+            canonicalStop(stop) === target
+    );
 }
 
 
 /* =========================================================
-   날짜별 운행 캐시
+   8. 외출 복귀 버스 위치용 운행 생성
 ========================================================= */
 
-const dayRunsCache = new Map();
+function createSupportTrip(
 
-const eventCache = new Map();
+    day,
+    bus,
+    index
 
-function buildDayRuns(date){
+){
 
-    const dayType =
-        isHoliday(date)
-            ? "holiday"
-            : "weekday";
+    const schedule = day.holiday
+        ? ROUTES.holiday
+        : ROUTES.weekday;
 
-    const schedule =
-        TIMETABLE[dayType];
+    const route =
+        schedule[bus.direction];
 
-    const result = {
+    const startIndex =
+        findRouteIndex(route,bus.from);
 
-        clockwise:[],
+    const endIndex =
+        findRouteIndex(
+            route,
+            bus.to,
+            startIndex + 1
+        );
 
-        counterClockwise:[]
+    if(
+        startIndex < 0 ||
+        endIndex < 0
+    ){
+        return null;
+    }
 
+    const startMinute =
+        parseTime(bus.departure);
+
+    const endMinute =
+        parseTime(bus.arrival);
+
+    return {
+
+        id:
+            `${day.key}-support-${index}`,
+
+        day,
+
+        direction:bus.direction,
+
+        route,
+
+        kind:"support",
+
+        points:[
+
+            {
+                index:startIndex,
+                minute:startMinute,
+                time:
+                    day.base +
+                    startMinute * 60000,
+                name:bus.from
+            },
+
+            {
+                index:endIndex,
+                minute:endMinute,
+                time:
+                    day.base +
+                    endMinute * 60000,
+                name:bus.to
+            }
+        ]
     };
+}
 
 
-    for(const direction of DIRECTIONS){
+/* =========================================================
+   9. 하루 전체 운행 생성
+========================================================= */
+
+function buildDayTrips(day){
+
+    const schedule = day.holiday
+        ? ROUTES.holiday
+        : ROUTES.weekday;
+
+    const trips = [];
+
+    Object.entries(schedule).forEach(
+
+        ([direction,route]) => {
+
+            route.departures.forEach(
+
+                (departure,index) => {
+
+                    let endIndex =
+                        route.stops.length - 1;
+
+                    /*
+                       휴무일 시계방향 24:00은
+                       관사 33동 24:23까지만 운행
+                    */
+
+                    if(
+                        day.holiday &&
+                        direction === "clockwise" &&
+                        departure === "24:00"
+                    ){
+
+                        endIndex = 19;
+                    }
+
+                    trips.push(
+
+                        createTrip({
+
+                            id:
+                                `${day.key}-${direction}-${index}`,
+
+                            day,
+
+                            direction,
+
+                            route,
+
+                            departure,
+
+                            endIndex
+                        })
+                    );
+                }
+            );
+        }
+    );
+
+
+    /*
+       평일 반시계방향 17:09 특수 운행
+
+       11비 BX부터 운행하며
+       기존 반시계방향 offset 사용
+    */
+
+    if(!day.holiday){
 
         const route =
-            schedule[direction];
+            ROUTES.weekday.counterClockwise;
 
-        for(const departure of route.departures){
+        trips.push(
 
-            /*
-               휴무일 시계 24:00은
-               관사 33동(24:23)까지만 운행.
-            */
+            createTrip({
 
-            const endIndex =
-                dayType === "holiday" &&
-                direction === "clockwise" &&
-                departure === "24:00"
-                    ? 19
-                    : route.stops.length - 1;
+                id:
+                    `${day.key}-special-1709`,
 
-            result[direction].push(
+                day,
 
-                makeRun(
-                    route,
-                    date,
-                    departure,
-                    { endIndex }
-                )
+                direction:
+                    "counterClockwise",
 
-            );
+                route,
 
-        }
+                departure:"17:09",
 
+                startIndex:16,
+
+                kind:"special"
+            })
+        );
     }
 
 
     /*
-       평일 반시계 17:09 특수 운행
-
-       11비 BX부터 종점까지 운행하며
-       일반 반시계 노선과 동일한 offset 사용.
+       외출 복귀 지원 버스
     */
 
-    if(dayType === "weekday"){
+    const supportList = day.holiday
+        ? SUPPORT_BUSES.holiday
+        : SUPPORT_BUSES.weekday;
 
-        const route =
-            schedule.counterClockwise;
+    supportList.forEach(
 
-        const startIndex =
-            route.stops.indexOf("11비 BX");
+        (bus,index) => {
 
-        result.counterClockwise.push(
+            const trip =
+                createSupportTrip(
+                    day,
+                    bus,
+                    index
+                );
 
-            makeRun(
-                route,
-                date,
-                "17:09",
-                {
-                    startIndex,
-                    tag:"특수 운행"
-                }
-            )
+            if(trip){
+                trips.push(trip);
+            }
+        }
+    );
 
-        );
-
-
-        /*
-           평일 21:30 외출 복귀 지원 버스
-
-           1정문 → 방촌문
-           21:30 → 21:40
-
-           중간 정류장별 공식 시각은 없으므로
-           노선도에서는 두 지점 사이를 보간한다.
-        */
-
-        const support =
-            SUPPORT_BUSES.weekday[1];
-
-        const gateIndex =
-            route.stops.indexOf("1정문");
-
-        const terminalIndex =
-            route.stops.length - 1;
-
-        result.counterClockwise.push(
-
-            makeRun(
-                route,
-                date,
-                support.departure,
-                {
-                    indices:[
-                        gateIndex,
-                        terminalIndex
-                    ],
-
-                    relativeOffsets:[
-                        0,
-                        toMinutes(support.arrival) -
-                        toMinutes(support.departure)
-                    ],
-
-                    tag:"외출 복귀 지원"
-                }
-            )
-
-        );
-
-    }
-
-
-    for(const direction of DIRECTIONS){
-
-        result[direction].sort(
-
-            (a,b) =>
-                a.points[0].at -
-                b.points[0].at
-
-        );
-
-    }
-
-    return result;
-
-}
-
-
-function getDayRuns(date){
-
-    const key =
-        dateKey(date);
-
-    if(!dayRunsCache.has(key)){
-
-        dayRunsCache.set(
-
-            key,
-
-            buildDayRuns(date)
-
-        );
-
-    }
-
-    return dayRunsCache.get(key);
-
-}
-
-
-function getRuns(date,direction){
-
-    return getDayRuns(date)[direction] || [];
-
+    return trips;
 }
 
 
 /* =========================================================
-   정류장별 시간 캐시
-
-   핵심 기종점 처리:
-
-   마지막 종점 정류장은 시간 검색에서 제외.
-   첫 번째 기점의 출발시각은 포함.
+   10. 정류장 목록
 ========================================================= */
 
-function getEventMap(date,direction){
+function getAllStops(){
 
-    const key =
-        `${dateKey(date)}-${direction}`;
+    const set = new Set();
 
-    if(eventCache.has(key)){
+    Object.values(ROUTES).forEach(schedule => {
 
-        return eventCache.get(key);
+        Object.values(schedule).forEach(route => {
 
-    }
+            route.stops.forEach(stop => {
 
-    const map = new Map();
+                set.add(
+                    canonicalStop(stop)
+                );
+            });
+        });
+    });
 
-    const runs =
-        getRuns(date,direction);
+    return [...set].sort(
+
+        (a,b) =>
+            a.localeCompare(b,"ko")
+    );
+}
 
 
-    for(const run of runs){
+const ALL_STOPS = getAllStops();
 
-        for(const point of run.points){
+
+/* =========================================================
+   11. 상태
+========================================================= */
+
+const state = {
+
+    day:null,
+
+    schedule:null,
+
+    trips:[],
+
+    favorites:[],
+
+    expanded:new Set(),
+
+    selectedStop:null,
+
+    mapFilter:"all",
+
+    mapViews:new Map(),
+
+    routeScroll:{},
+
+    minuteKey:null
+};
+
+
+/* =========================================================
+   12. 정류장별 다음 버스
+========================================================= */
+
+function getStopBuses(
+
+    stop,
+    direction,
+    now = Date.now()
+
+){
+
+    const events = [];
+
+    state.trips.forEach(trip => {
+
+        if(
+            trip.direction !== direction ||
+            trip.kind === "support"
+        ){
+            return;
+        }
+
+        trip.points.forEach(point => {
 
             /*
-               노선의 마지막 종점은 제외.
-
-               따라서 관사 33동과 방촌문은
-               기점 출발시간만 표시된다.
+               노선 마지막 종점은 제외.
+               첫 번째 출발 정류장은 포함.
             */
 
             if(
                 point.index ===
-                run.route.stops.length - 1
+                trip.route.stops.length - 1
             ){
-                continue;
+                return;
             }
 
-            const stop =
-                logicalStop(point.stop);
-
-            if(!map.has(stop)){
-
-                map.set(stop,[]);
-
+            if(point.name !== stop){
+                return;
             }
 
-            map.get(stop).push({
+            /*
+               현재 분의 버스까지 표시
+            */
 
-                at:point.at,
+            if(
+                point.time + 60000 <= now
+            ){
+                return;
+            }
 
-                time:point.time,
+            events.push({
 
-                tag:run.tag,
+                trip,
 
-                run
+                point,
 
+                diff:Math.max(
+                    0,
+                    Math.ceil(
+                        (point.time - now) / 60000
+                    )
+                )
             });
+        });
+    });
 
+    events.sort(
+
+        (a,b) =>
+            a.point.time - b.point.time
+    );
+
+    /*
+       같은 정류장에 같은 시각이
+       중복되면 하나만 표시
+    */
+
+    const seen = new Set();
+
+    return events.filter(event => {
+
+        if(seen.has(event.point.time)){
+            return false;
         }
 
-    }
+        seen.add(event.point.time);
 
-
-    for(const events of map.values()){
-
-        events.sort(
-
-            (a,b) => a.at - b.at
-
-        );
-
-    }
-
-    eventCache.set(key,map);
-
-    return map;
-
+        return true;
+    });
 }
 
 
-/* =========================================================
-   다음 버스
+function displayEventTime(event){
 
-   전날 24:xx 운행도 함께 확인한다.
-========================================================= */
+    if(
+        event.trip.day.key ===
+        state.day.key
+    ){
 
-function getNextBuses(
-    direction,
-    stop,
-    now = new Date()
-){
-
-    const today =
-        new Date(
-            now.getFullYear(),
-            now.getMonth(),
-            now.getDate()
+        return formatMinute(
+            event.point.minute
         );
+    }
 
-    const yesterday =
-        addDays(today,-1);
-
-    const key =
-        logicalStop(stop);
-
-    const currentMinute =
-        Math.floor(
-            now.getTime() / 60000
-        ) * 60000;
-
-    const events = [
-
-        ...(getEventMap(
-            yesterday,
-            direction
-        ).get(key) || []),
-
-        ...(getEventMap(
-            today,
-            direction
-        ).get(key) || [])
-
-    ];
-
-    return events
-
-        .filter(
-            event =>
-                event.at >= currentMinute
-        )
-
-        .sort(
-            (a,b) =>
-                a.at - b.at
-        )
-
-        .map(event => ({
-
-            ...event,
-
-            diff:Math.max(
-
-                0,
-
-                Math.ceil(
-                    (
-                        event.at -
-                        now.getTime()
-                    ) / 60000
-                )
-
-            )
-
-        }));
-
-}
-
-
-function getFastest(direction,stop){
-
-    return getNextBuses(
-        direction,
-        stop
-    )[0] || null;
-
+    return formatClock(
+        event.point.time
+    );
 }
 
 
 function formatRemaining(minutes){
 
-    if(minutes <= 0)
-        return "지금 출발";
+    if(minutes <= 0){
+        return "곧 도착";
+    }
 
-    if(minutes < 60)
+    if(minutes < 60){
         return `${minutes}분 후`;
+    }
 
     const hour =
         Math.floor(minutes / 60);
@@ -2070,783 +2070,66 @@ function formatRemaining(minutes){
     return minute === 0
         ? `${hour}시간 후`
         : `${hour}시간 ${minute}분 후`;
-
 }
 
 
 /* =========================================================
-   버스 예상 위치 계산
-========================================================= */
-
-function getActiveRuns(
-    direction,
-    now = new Date()
-){
-
-    const today =
-        new Date(
-            now.getFullYear(),
-            now.getMonth(),
-            now.getDate()
-        );
-
-    const yesterday =
-        addDays(today,-1);
-
-    const current =
-        now.getTime();
-
-    return [
-
-        ...getRuns(yesterday,direction),
-
-        ...getRuns(today,direction)
-
-    ].filter(run => {
-
-        const first =
-            run.points[0];
-
-        const last =
-            run.points[run.points.length - 1];
-
-        return (
-            current >= first.at &&
-            current <= last.at
-        );
-
-    });
-
-}
-
-
-function getRunPosition(run,now){
-
-    const current =
-        now.getTime();
-
-    const points =
-        run.points;
-
-
-    if(
-        current < points[0].at ||
-        current > points[points.length-1].at
-    ){
-
-        return null;
-
-    }
-
-
-    for(
-        let index = 0;
-        index < points.length - 1;
-        index++
-    ){
-
-        const from =
-            points[index];
-
-        const to =
-            points[index+1];
-
-
-        if(current < to.at){
-
-            const duration =
-                to.at - from.at;
-
-            const ratio =
-                duration > 0
-                    ? (
-                        current - from.at
-                    ) / duration
-                    : 0;
-
-            return {
-
-                position:
-
-                    from.index +
-
-                    (
-                        to.index -
-                        from.index
-                    ) * ratio,
-
-                from:from.stop,
-
-                to:to.stop,
-
-                ratio
-
-            };
-
-        }
-
-    }
-
-
-    const last =
-        points[points.length-1];
-
-    return {
-
-        position:last.index,
-
-        from:last.stop,
-
-        to:last.stop,
-
-        ratio:1
-
-    };
-
-}
-
-
-/* =========================================================
-   노선도
-========================================================= */
-
-let routeDirection =
-    "clockwise";
-
-let renderedRouteId = "";
-
-let routeGeometry = {
-
-    left:46,
-
-    step:92,
-
-    width:760
-
-};
-
-
-function getDisplayRoute(activeRuns,now){
-
-    const yesterdayKey =
-        dateKey(
-            addDays(now,-1)
-        );
-
-    /*
-       자정 이후 전날 24:xx 운행이 남아 있으면
-       해당 전날 노선을 우선 표시한다.
-    */
-
-    const previousRun =
-        activeRuns.find(
-
-            run =>
-                run.serviceKey === yesterdayKey
-
-        );
-
-    if(previousRun){
-
-        return previousRun.route;
-
-    }
-
-    return getSchedule(now)[routeDirection];
-
-}
-
-
-function renderRouteSkeleton(route){
-
-    const canvas =
-        $("routeCanvas");
-
-    const stopsBox =
-        $("routeStops");
-
-    const line =
-        $("routeLine");
-
-    const count =
-        route.stops.length;
-
-    const left = 46;
-
-    const step = 92;
-
-    const width = Math.max(
-
-        760,
-
-        left * 2 +
-        (count - 1) * step
-
-    );
-
-    routeGeometry = {
-
-        left,
-
-        step,
-
-        width
-
-    };
-
-    canvas.style.width =
-        `${width}px`;
-
-    line.classList.toggle(
-
-        "counter",
-
-        routeDirection === "counterClockwise"
-
-    );
-
-    stopsBox.innerHTML = "";
-
-
-    route.stops.forEach((stop,index) => {
-
-        const item =
-            document.createElement("div");
-
-        item.className =
-
-            "routeStop" +
-
-            (
-                routeDirection === "counterClockwise"
-                    ? " counter"
-                    : ""
-            ) +
-
-            (
-                index === 0
-                    ? " start"
-                    : ""
-            );
-
-        item.style.left =
-
-            `${
-                left +
-                index * step
-            }px`;
-
-        item.textContent =
-
-            logicalStop(stop);
-
-        stopsBox.appendChild(item);
-
-    });
-
-}
-
-
-function updateRoute(now = new Date()){
-
-    const activeRuns =
-        getActiveRuns(
-            routeDirection,
-            now
-        );
-
-    const route =
-        getDisplayRoute(
-            activeRuns,
-            now
-        );
-
-
-    if(renderedRouteId !== route.id){
-
-        renderedRouteId = route.id;
-
-        renderRouteSkeleton(route);
-
-    }
-
-
-    const visibleRuns =
-        activeRuns.filter(
-
-            run =>
-                run.route.id === route.id
-
-        );
-
-    const yesterdayKey =
-        dateKey(
-            addDays(now,-1)
-        );
-
-    const previousService =
-        visibleRuns.some(
-
-            run =>
-                run.serviceKey === yesterdayKey
-
-        );
-
-
-    $("routeMeta").textContent =
-
-        previousService
-
-            ? "전날 출발 운행 · 시간표 기준"
-
-            : `${
-                isHoliday(now)
-                    ? "휴무일"
-                    : "평일"
-            } 시간표 · 시간표 기준`;
-
-
-    const markers =
-        $("routeMarkers");
-
-    const liveList =
-        $("routeLiveList");
-
-    markers.innerHTML = "";
-
-    liveList.innerHTML = "";
-
-
-    if(!visibleRuns.length){
-
-        liveList.innerHTML = `
-
-            <div class="empty">
-
-                현재 운행 중인 버스가 없습니다.
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    visibleRuns.forEach(run => {
-
-        const state =
-            getRunPosition(run,now);
-
-        if(!state) return;
-
-
-        const x =
-
-            routeGeometry.left +
-
-            state.position *
-            routeGeometry.step;
-
-
-        const marker =
-            document.createElement("div");
-
-        marker.className =
-
-            "busMarker" +
-
-            (
-                routeDirection === "counterClockwise"
-                    ? " counter"
-                    : ""
-            );
-
-        marker.style.left =
-            `${x}px`;
-
-        marker.innerHTML = `
-
-            <span class="busIcon">
-                🚌
-            </span>
-
-            <span class="busMarkerLabel">
-
-                ${escapeHTML(run.departure)}
-
-                ${
-                    run.tag
-                        ? ` · ${escapeHTML(run.tag)}`
-                        : ""
-                }
-
-            </span>
-
-        `;
-
-        marker.title =
-
-            `${run.departure} 출발 · ` +
-
-            `${state.from} → ${state.to}`;
-
-        markers.appendChild(marker);
-
-
-        const live =
-            document.createElement("div");
-
-        live.className =
-
-            "routeLiveItem" +
-
-            (
-                routeDirection === "counterClockwise"
-                    ? " counter"
-                    : ""
-            );
-
-        live.innerHTML = `
-
-            <strong>
-
-                ${
-                    run.tag
-                        ? escapeHTML(run.tag)
-                        : "운행 중"
-                }
-
-            </strong>
-
-            · ${escapeHTML(run.departure)} 출발<br>
-
-            ${escapeHTML(state.from)}
-
-            →
-
-            ${escapeHTML(state.to)}
-
-        `;
-
-        liveList.appendChild(live);
-
-    });
-
-}
-
-
-/* =========================================================
-   정류장 검색
-========================================================= */
-
-const CHOSUNG = [
-
-    "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ",
-    "ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ",
-    "ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"
-
-];
-
-
-function getChosung(text){
-
-    let result = "";
-
-    for(const character of text){
-
-        const code =
-
-            character.charCodeAt(0) -
-
-            0xAC00;
-
-        if(code >= 0 && code <= 11171){
-
-            result +=
-
-                CHOSUNG[
-                    Math.floor(code / 588)
-                ];
-
-        }else{
-
-            result += character;
-
-        }
-
-    }
-
-    return result;
-
-}
-
-
-function normalize(text){
-
-    return String(text)
-
-        .toLowerCase()
-
-        .replace(/[\s()]/g,"")
-
-        .trim();
-
-}
-
-
-function matchesStop(stop,query){
-
-    if(!query) return true;
-
-    const target =
-        normalize(stop);
-
-    const search =
-        normalize(query);
-
-    return (
-
-        target.includes(search) ||
-
-        getChosung(target).includes(
-            getChosung(search)
-        )
-
-    );
-
-}
-
-
-function getAllStops(){
-
-    const set = new Set();
-
-
-    for(const schedule of Object.values(TIMETABLE)){
-
-        for(const direction of DIRECTIONS){
-
-            const route =
-                schedule[direction];
-
-            /*
-               마지막 종점은 검색 목록에서 제외.
-               기점은 첫 번째 정류장으로 포함.
-            */
-
-            route.stops
-
-                .slice(0,-1)
-
-                .forEach(stop => {
-
-                    set.add(
-
-                        logicalStop(stop)
-
-                    );
-
-                });
-
-        }
-
-    }
-
-
-    return [...set].sort(
-
-        (a,b) =>
-
-            a.localeCompare(b,"ko")
-
-    );
-
-}
-
-
-const ALL_STOPS = getAllStops();
-
-
-function renderStops(){
-
-    const input =
-        $("search");
-
-    const list =
-        $("stopList");
-
-    const stops =
-
-        ALL_STOPS.filter(
-
-            stop =>
-                matchesStop(
-                    stop,
-                    input.value
-                )
-
-        );
-
-    list.innerHTML = "";
-
-    list.hidden = false;
-
-
-    if(!stops.length){
-
-        list.innerHTML = `
-
-            <div class="noResult">
-
-                검색 결과가 없습니다.
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    stops.forEach(stop => {
-
-        const item =
-            document.createElement("button");
-
-        item.type = "button";
-
-        item.className = "stop";
-
-        item.textContent = stop;
-
-        item.addEventListener(
-
-            "click",
-
-            () => selectStop(stop)
-
-        );
-
-        list.appendChild(item);
-
-    });
-
-}
-
-
-/* =========================================================
-   정류장 선택
-========================================================= */
-
-let selectedStop = null;
-
-function selectStop(stop){
-
-    selectedStop =
-        logicalStop(stop);
-
-    $("selectedName").textContent =
-        selectedStop;
-
-    $("selectedCard").hidden = false;
-
-    $("search").value =
-        selectedStop;
-
-    $("stopList").hidden = true;
-
-    $("search").blur();
-
-    updateSelectedButton();
-
-    renderSelectedResults();
-
-    $("selectedCard").scrollIntoView({
-
-        behavior:"smooth",
-
-        block:"nearest"
-
-    });
-
-}
-
-
-/* =========================================================
-   즐겨찾기
+   13. 즐겨찾기 저장
 ========================================================= */
 
 const FAVORITE_KEY =
     "favoriteStops";
 
-let expandedFavorite = null;
 
-
-function getFavorites(){
+function loadFavorites(){
 
     try{
 
-        const saved = JSON.parse(
-
+        const raw =
             localStorage.getItem(
                 FAVORITE_KEY
-            ) || "[]"
-
-        );
-
-        if(Array.isArray(saved)){
-
-            return [
-
-                ...new Set(
-
-                    saved
-
-                        .filter(
-                            value =>
-                                typeof value === "string"
-                        )
-
-                        .map(logicalStop)
-
-                )
-
-            ];
-
-        }
-
-    }catch(error){}
-
-
-    /*
-       이전 단일 즐겨찾기 호환.
-    */
-
-    try{
-
-        const old =
-
-            localStorage.getItem(
-                "favoriteStop"
             );
 
-        return old
-            ? [logicalStop(old)]
-            : [];
+        let list = [];
+
+        if(raw !== null){
+
+            const parsed =
+                JSON.parse(raw);
+
+            if(Array.isArray(parsed)){
+                list = parsed;
+            }
+
+        }else{
+
+            const old =
+                localStorage.getItem(
+                    "favoriteStop"
+                );
+
+            if(old){
+                list = [old];
+            }
+        }
+
+        return [...new Set(
+
+            list
+                .map(canonicalStop)
+                .filter(stop =>
+                    ALL_STOPS.includes(stop)
+                )
+        )];
 
     }catch(error){
 
         return [];
-
     }
-
 }
 
 
-function saveFavorites(favorites){
+function saveFavorites(){
 
     try{
 
@@ -2854,302 +2137,175 @@ function saveFavorites(favorites){
 
             FAVORITE_KEY,
 
-            JSON.stringify(favorites)
-
+            JSON.stringify(
+                state.favorites
+            )
         );
 
         localStorage.removeItem(
             "favoriteStop"
         );
 
-    }catch(error){
-
-        console.warn(
-            "즐겨찾기를 저장할 수 없습니다."
-        );
-
-    }
-
+    }catch(error){}
 }
+
+
+state.favorites = loadFavorites();
 
 
 function isFavorite(stop){
 
-    return getFavorites().includes(
-
-        logicalStop(stop)
-
-    );
-
+    return state.favorites.includes(stop);
 }
 
 
 function toggleFavorite(stop){
 
-    const key =
-        logicalStop(stop);
+    if(isFavorite(stop)){
 
-    let favorites =
-        getFavorites();
-
-
-    if(favorites.includes(key)){
-
-        favorites =
-
-            favorites.filter(
-
-                value =>
-                    value !== key
-
+        state.favorites =
+            state.favorites.filter(
+                item => item !== stop
             );
 
-        if(expandedFavorite === key){
-
-            expandedFavorite = null;
-
-        }
+        state.expanded.delete(stop);
 
     }else{
 
-        favorites.push(key);
-
+        state.favorites.push(stop);
     }
 
-
-    saveFavorites(favorites);
-
-    updateSelectedButton();
+    saveFavorites();
 
     renderFavorites();
 
-}
-
-
-function updateSelectedButton(){
-
-    if(!selectedStop) return;
-
-    const saved =
-        isFavorite(selectedStop);
-
-    $("favoriteButton").textContent =
-
-        saved
-
-            ? "★ 즐겨찾기 해제"
-
-            : "⭐ 즐겨찾기 추가";
-
-    $("favoriteButton").classList.toggle(
-
-        "saved",
-
-        saved
-
-    );
-
-}
-
-
-function toggleFavoriteDetails(stop){
-
-    expandedFavorite =
-
-        expandedFavorite === stop
-
-            ? null
-
-            : stop;
-
-    renderFavorites();
-
+    renderSelected();
 }
 
 
 /* =========================================================
-   방향별 상세 카드
+   14. 방향별 상세 카드
 ========================================================= */
 
 function createDirectionCard(
+
     stop,
     direction,
     title
+
 ){
 
-    const counter =
-
-        direction === "counterClockwise";
-
     const buses =
-
-        getNextBuses(
-            direction,
-            stop
-        );
+        getStopBuses(stop,direction);
 
     const card =
         document.createElement("div");
 
     card.className =
-        "directionCard";
+        `directionCard ${direction}`;
 
+    const dotClass =
+        direction === "clockwise"
+            ? "directionDot"
+            : "directionDot";
 
-    const titleDiv =
-        document.createElement("div");
+    let html = `
 
-    titleDiv.className =
-        "directionTitle";
+        <div class="directionTitle">
 
-    titleDiv.innerHTML = `
+            <span class="${dotClass}"></span>
 
-        <span class="directionDot ${
-            counter ? "counter" : ""
-        }"></span>
+            ${title}
 
-        ${title}
-
+        </div>
     `;
-
-    card.appendChild(titleDiv);
 
 
     if(!buses.length){
 
-        const empty =
-            document.createElement("div");
+        html += `
 
-        empty.className = "empty";
+            <div class="empty">
 
-        empty.textContent =
+                오늘 남은 운행이 없습니다.
 
-            "오늘 운행이 종료되었습니다.";
+            </div>
+        `;
 
-        card.appendChild(empty);
+        card.innerHTML = html;
 
         return card;
-
     }
 
 
-    const next =
-        buses[0];
+    const next = buses[0];
 
+    html += `
 
-    const time =
-        document.createElement("div");
+        <div class="busTime">
 
-    time.className =
+            ${displayEventTime(next)}
 
-        "busTime" +
+        </div>
 
-        (
-            counter
-                ? " counter"
-                : ""
-        );
+        <div class="after">
 
-    time.innerHTML = `
+            ${formatRemaining(next.diff)}
 
-        ${next.time}
+        </div>
 
-        ${
-            next.tag
-                ? `<span class="busTag">
-                    ${escapeHTML(next.tag)}
-                  </span>`
-                : ""
-        }
-
+        <div class="smallTimes">
     `;
 
-    card.appendChild(time);
 
+    buses.slice(1,3).forEach(
 
-    const after =
-        document.createElement("div");
+        (bus,index) => {
 
-    after.className =
+            html += `
 
-        "after" +
+                <div class="smallTime">
 
-        (
-            counter
-                ? " counter"
-                : ""
-        );
+                    <div class="smallTimeLabel">
 
-    after.textContent =
+                        ${index + 2}번째 버스
 
-        formatRemaining(next.diff);
+                    </div>
 
-    card.appendChild(after);
+                    <div class="smallTimeValue">
 
+                        ${displayEventTime(bus)}
 
-    const later =
-        buses.slice(1,3);
-
-
-    if(later.length){
-
-        const small =
-            document.createElement("div");
-
-        small.className = "smallTimes";
-
-
-        later.forEach((bus,index) => {
-
-            const box =
-                document.createElement("div");
-
-            box.className = "smallTime";
-
-            box.innerHTML = `
-
-                <div class="smallTimeLabel">
-
-                    ${index + 2}번째 버스
+                    </div>
 
                 </div>
-
-                <div class="smallTimeValue">
-
-                    ${bus.time}
-
-                </div>
-
             `;
+        }
+    );
 
-            small.appendChild(box);
+    html += `</div>`;
 
-        });
-
-        card.appendChild(small);
-
-    }
+    card.innerHTML = html;
 
     return card;
-
 }
 
 
 /* =========================================================
-   즐겨찾기 렌더링
+   15. 즐겨찾기 렌더링
 ========================================================= */
 
 function renderFavorites(){
 
     const list =
-        $("favoriteList");
-
-    const favorites =
-        getFavorites();
+        document.getElementById(
+            "favoriteList"
+        );
 
     list.innerHTML = "";
 
 
-    if(!favorites.length){
+    if(!state.favorites.length){
 
         list.innerHTML = `
 
@@ -3160,47 +2316,37 @@ function renderFavorites(){
                 아래에서 정류장을 검색해 추가해주세요.
 
             </div>
-
         `;
 
         return;
-
     }
 
 
-    favorites.forEach(stop => {
+    state.favorites.forEach(stop => {
 
         const item =
             document.createElement("div");
 
         const open =
-
-            expandedFavorite === stop;
+            state.expanded.has(stop);
 
         item.className =
-
-            "favoriteItem" +
-
-            (
-                open
-                    ? " open"
-                    : ""
-            );
+            open
+                ? "favoriteItem open"
+                : "favoriteItem";
 
 
         const clockwise =
-
-            getFastest(
-                "clockwise",
-                stop
-            );
+            getStopBuses(
+                stop,
+                "clockwise"
+            )[0];
 
         const counter =
-
-            getFastest(
-                "counterClockwise",
-                stop
-            );
+            getStopBuses(
+                stop,
+                "counterClockwise"
+            )[0];
 
 
         const summary =
@@ -3212,20 +2358,17 @@ function renderFavorites(){
             "favoriteSummary";
 
         summary.setAttribute(
-
             "aria-expanded",
-
             String(open)
-
         );
 
         summary.innerHTML = `
 
-            <div style="min-width:0;flex:1">
+            <div style="flex:1;min-width:0">
 
                 <div class="favoriteStopName">
 
-                    ${escapeHTML(stop)}
+                    ${stop}
 
                 </div>
 
@@ -3239,18 +2382,17 @@ function renderFavorites(){
 
                         </div>
 
-                        <div class="nextDirectionTime clockwiseColor">
+                        <div class="nextDirectionTime clockwise">
 
                             ${
                                 clockwise
-                                    ? clockwise.time
+                                    ? displayEventTime(clockwise)
                                     : "운행 종료"
                             }
 
                         </div>
 
                     </div>
-
 
                     <div class="nextDirection">
 
@@ -3260,11 +2402,11 @@ function renderFavorites(){
 
                         </div>
 
-                        <div class="nextDirectionTime counterColor">
+                        <div class="nextDirectionTime counterClockwise">
 
                             ${
                                 counter
-                                    ? counter.time
+                                    ? displayEventTime(counter)
                                     : "운행 종료"
                             }
 
@@ -3277,20 +2419,32 @@ function renderFavorites(){
             </div>
 
             <div class="chevron">
-                ▼
-            </div>
 
+                ▼
+
+            </div>
         `;
+
 
         summary.addEventListener(
 
             "click",
 
-            () =>
+            () => {
 
-                toggleFavoriteDetails(stop)
+                if(state.expanded.has(stop)){
 
+                    state.expanded.delete(stop);
+
+                }else{
+
+                    state.expanded.add(stop);
+                }
+
+                renderFavorites();
+            }
         );
+
 
         item.appendChild(summary);
 
@@ -3300,19 +2454,14 @@ function renderFavorites(){
 
         detail.className = "detail";
 
-
         detail.appendChild(
 
             createDirectionCard(
 
                 stop,
-
                 "clockwise",
-
                 "↻ 시계방향"
-
             )
-
         );
 
         detail.appendChild(
@@ -3320,289 +2469,1485 @@ function renderFavorites(){
             createDirectionCard(
 
                 stop,
-
                 "counterClockwise",
-
                 "↺ 반시계방향"
-
             )
-
         );
 
         item.appendChild(detail);
 
         list.appendChild(item);
-
     });
-
 }
 
 
 /* =========================================================
-   선택 정류장 렌더링
+   16. 초성 검색
 ========================================================= */
 
-function renderSelectedResults(){
+const CHOSUNG = [
 
-    const box =
-        $("selectedResults");
-
-    box.innerHTML = "";
-
-    if(!selectedStop) return;
+    "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ",
+    "ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ",
+    "ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"
+];
 
 
-    box.appendChild(
+function normalize(text){
+
+    return text
+        .toLowerCase()
+        .replace(/\s+/g,"")
+        .trim();
+}
+
+
+function getChosung(text){
+
+    let result = "";
+
+    for(const char of text){
+
+        const code =
+            char.charCodeAt(0) - 0xAC00;
+
+        if(
+            code >= 0 &&
+            code <= 11171
+        ){
+
+            result += CHOSUNG[
+                Math.floor(code / 588)
+            ];
+
+        }else{
+
+            result += char;
+        }
+    }
+
+    return result;
+}
+
+
+function matchesStop(stop,query){
+
+    const target =
+        normalize(stop);
+
+    const search =
+        normalize(query);
+
+    if(!search){
+        return true;
+    }
+
+    return (
+
+        target.includes(search) ||
+
+        getChosung(target).includes(
+            getChosung(search)
+        )
+    );
+}
+
+
+/* =========================================================
+   17. 검색 목록
+========================================================= */
+
+const searchInput =
+    document.getElementById("search");
+
+const stopList =
+    document.getElementById("stopList");
+
+
+function renderSearch(){
+
+    const query =
+        searchInput.value;
+
+    const matches =
+        ALL_STOPS.filter(stop =>
+            matchesStop(stop,query)
+        );
+
+    stopList.innerHTML = "";
+
+    stopList.hidden = false;
+
+
+    if(!matches.length){
+
+        stopList.innerHTML = `
+
+            <div class="noResult">
+
+                검색 결과가 없습니다.
+
+            </div>
+        `;
+
+        return;
+    }
+
+
+    matches.forEach(stop => {
+
+        const button =
+            document.createElement("button");
+
+        button.type = "button";
+
+        button.className = "stop";
+
+        button.textContent = stop;
+
+        button.addEventListener(
+
+            "click",
+
+            () => selectStop(stop)
+        );
+
+        stopList.appendChild(button);
+    });
+}
+
+
+function selectStop(stop){
+
+    state.selectedStop = stop;
+
+    searchInput.value = "";
+
+    stopList.hidden = true;
+
+    searchInput.blur();
+
+    renderSelected();
+
+
+    setTimeout(() => {
+
+        document
+            .getElementById("selectedCard")
+            .scrollIntoView({
+
+                behavior:"smooth",
+
+                block:"nearest"
+            });
+
+    },150);
+}
+
+
+/* =========================================================
+   18. 선택 정류장 표시
+========================================================= */
+
+function renderSelected(){
+
+    const card =
+        document.getElementById(
+            "selectedCard"
+        );
+
+    const results =
+        document.getElementById(
+            "selectedResults"
+        );
+
+    const favoriteButton =
+        document.getElementById(
+            "favoriteButton"
+        );
+
+
+    if(!state.selectedStop){
+
+        card.hidden = true;
+
+        return;
+    }
+
+    const stop = state.selectedStop;
+
+    card.hidden = false;
+
+    document
+        .getElementById("selectedName")
+        .textContent = stop;
+
+
+    const saved = isFavorite(stop);
+
+    favoriteButton.textContent =
+        saved
+            ? "★ 즐겨찾기 해제"
+            : "⭐ 즐겨찾기 추가";
+
+    favoriteButton.classList.toggle(
+        "saved",
+        saved
+    );
+
+
+    results.innerHTML = "";
+
+    results.appendChild(
 
         createDirectionCard(
 
-            selectedStop,
-
+            stop,
             "clockwise",
-
             "↻ 시계방향"
-
         )
-
     );
 
-
-    box.appendChild(
+    results.appendChild(
 
         createDirectionCard(
 
-            selectedStop,
-
+            stop,
             "counterClockwise",
-
             "↺ 반시계방향"
-
         )
-
     );
-
 }
 
 
 /* =========================================================
-   외출 복귀 지원 버스 렌더링
+   19. 외출 복귀 지원 버스 카드
 ========================================================= */
 
-function renderSupportBuses(now = new Date()){
+function renderSupportCard(){
 
     const holiday =
-        isHoliday(now);
+        state.day.holiday;
 
-    const buses =
-
-        holiday
-
-            ? SUPPORT_BUSES.holiday
-
-            : SUPPORT_BUSES.weekday;
+    const buses = holiday
+        ? SUPPORT_BUSES.holiday
+        : SUPPORT_BUSES.weekday;
 
 
-    $("supportTitle").textContent =
+    document
+        .getElementById("supportTitle")
+        .textContent = holiday
 
-        `${
-            holiday
-                ? "휴무일"
-                : "평일"
-        } 외출 복귀 지원 버스`;
+            ? "휴무일 외출 복귀 지원 버스"
+
+            : "평일 외출 복귀 지원 버스";
 
 
-    $("supportBusList").innerHTML =
+    const list =
+        document.getElementById(
+            "supportList"
+        );
 
-        buses.map(bus => `
+    list.innerHTML = "";
 
-            <div class="supportBus">
 
-                <span>
+    buses.forEach(bus => {
 
-                    <span class="supportTime">
+        const row =
+            document.createElement("div");
 
-                        ${bus.departure}
+        row.className = "supportRow";
 
-                    </span>
 
-                    1정문
+        const direction =
+            bus.direction === "clockwise"
 
-                </span>
+                ? "↻ 시계방향"
 
-                <span>→</span>
+                : "↺ 반시계방향";
 
-                <span>
 
-                    <span class="supportTime">
+        row.innerHTML = `
 
-                        ${bus.arrival}
+            <div class="supportEndpoint">
 
-                    </span>
+                <div class="supportTime">
 
-                    방촌문
+                    ${bus.departure}
 
-                </span>
+                </div>
+
+                <div class="supportPlace">
+
+                    ${bus.from}
+
+                </div>
 
             </div>
 
-        `).join("");
+            <div class="supportMiddle">
 
+                <div class="supportArrow">
+
+                    →
+
+                </div>
+
+                <div class="supportDirection">
+
+                    ${direction}
+
+                </div>
+
+            </div>
+
+            <div class="supportEndpoint">
+
+                <div class="supportTime">
+
+                    ${bus.arrival}
+
+                </div>
+
+                <div class="supportPlace">
+
+                    ${bus.to}
+
+                </div>
+
+            </div>
+        `;
+
+        list.appendChild(row);
+    });
 }
 
 
 /* =========================================================
-   시계 및 화면 갱신
+   20. 운행 중인 버스 판별
 ========================================================= */
 
-let lastDateKey = "";
+function isTripActive(trip,now){
 
-let lastMinuteKey = "";
+    const first = trip.points[0];
 
+    const last =
+        trip.points[
+            trip.points.length - 1
+        ];
+
+    return (
+
+        now >= first.time &&
+
+        now < last.time + 60000
+    );
+}
+
+
+function getActiveTrips(now){
+
+    return state.trips.filter(
+
+        trip => isTripActive(trip,now)
+    );
+}
+
+
+/* =========================================================
+   21. 버스의 예상 위치
+========================================================= */
+
+function getTripPosition(trip,now){
+
+    const points = trip.points;
+
+    const first = points[0];
+
+    const last =
+        points[points.length - 1];
+
+
+    if(now <= first.time){
+
+        return first.index;
+    }
+
+    if(now >= last.time){
+
+        return last.index;
+    }
+
+
+    for(
+        let i = 1;
+        i < points.length;
+        i++
+    ){
+
+        const previous =
+            points[i-1];
+
+        const next =
+            points[i];
+
+
+        if(now <= next.time){
+
+            const ratio = (
+
+                (now - previous.time) /
+
+                (next.time - previous.time)
+            );
+
+            return (
+
+                previous.index +
+
+                (next.index - previous.index) *
+                ratio
+            );
+        }
+    }
+
+    return last.index;
+}
+
+
+/* =========================================================
+   22. 버스 진행 상태
+========================================================= */
+
+function getTripProgress(trip,now){
+
+    const first =
+        trip.points[0].time;
+
+    const last =
+        trip.points[
+            trip.points.length - 1
+        ].time;
+
+    return Math.max(
+
+        0,
+
+        Math.min(
+
+            100,
+
+            (now - first) /
+            (last - first) *
+            100
+        )
+    );
+}
+
+
+function getTripStatus(trip,now){
+
+    const points = trip.points;
+
+    const first = points[0];
+
+    const last =
+        points[points.length - 1];
+
+
+    if(now <= first.time + 30000){
+
+        return `${first.name} 출발`;
+    }
+
+
+    if(now >= last.time){
+
+        return `${last.name} 도착`;
+    }
+
+
+    const next =
+        points.find(
+            point => point.time > now
+        );
+
+    return next
+
+        ? `다음 정류장: ${next.name} · ${formatClock(next.time)}`
+
+        : `${last.name} 도착`;
+}
+
+
+/* =========================================================
+   23. 노선도 정류장 좌표
+========================================================= */
+
+function routeX(index,total,width){
+
+    const padding = 14;
+
+    return (
+
+        padding +
+
+        index /
+
+        Math.max(1,total - 1) *
+
+        (width - padding * 2)
+    );
+}
+
+
+/* =========================================================
+   24. 방향별 직선 노선도 생성
+========================================================= */
+
+function createRouteTrack(
+
+    direction,
+    active,
+    now
+
+){
+
+    /*
+       자정 이후 전날 버스가 운행 중이면
+       전날 노선으로 표시
+    */
+
+    const route = active.length
+
+        ? active[0].route
+
+        : state.schedule[direction];
+
+
+    const routeDay = active.length
+
+        ? active[0].day
+
+        : state.day;
+
+
+    const total = route.stops.length;
+
+
+    const width = Math.max(
+
+        360,
+
+        (total - 1) * 62 + 28
+    );
+
+
+    /*
+       버스 개수에 따라 위쪽 공간 확보
+    */
+
+    const lineY = (
+
+        45 +
+
+        Math.max(1,active.length) * 24
+    );
+
+
+    const track =
+        document.createElement("div");
+
+    track.className =
+        `routeTrack ${direction}`;
+
+
+    const directionName =
+        direction === "clockwise"
+
+            ? "↻ 시계방향"
+
+            : "↺ 반시계방향";
+
+
+    const dayName = routeDay.holiday
+
+        ? "휴무일 노선"
+
+        : "평일 노선";
+
+
+    const dayPrefix =
+
+        routeDay.key !== state.day.key
+
+            ? "전일 "
+
+            : "";
+
+
+    track.innerHTML = `
+
+        <div class="routeTop">
+
+            <div class="routeName ${direction}">
+
+                ${directionName}
+
+            </div>
+
+            <div class="routeCount">
+
+                ${dayPrefix}${dayName}<br>
+
+                운행 중 ${active.length}대
+
+            </div>
+
+        </div>
+    `;
+
+
+    const viewport =
+        document.createElement("div");
+
+    viewport.className =
+        "routeViewport";
+
+
+    const canvas =
+        document.createElement("div");
+
+    canvas.className =
+        "routeCanvas";
+
+    canvas.style.width = `${width}px`;
+
+    canvas.style.height =
+        `${lineY + 86}px`;
+
+
+    const line =
+        document.createElement("div");
+
+    line.className = "routeLine";
+
+    line.style.top = `${lineY}px`;
+
+    canvas.appendChild(line);
+
+
+    /*
+       모든 정류장 점 표시
+    */
+
+    route.stops.forEach(
+
+        (stop,index) => {
+
+            const x = routeX(
+
+                index,
+                total,
+                width
+            );
+
+
+            const dot =
+                document.createElement("div");
+
+            dot.className = (
+
+                index === 0 ||
+
+                index === total - 1
+
+            )
+                ? "stopDot terminal"
+                : "stopDot";
+
+
+            dot.style.left = `${x}px`;
+
+            dot.style.top = `${lineY + 2}px`;
+
+            canvas.appendChild(dot);
+
+
+            const label =
+                document.createElement("div");
+
+            label.className = "stopLabel";
+
+            label.style.left = `${x}px`;
+
+            label.style.top =
+                `${lineY + 14}px`;
+
+
+            let name =
+                canonicalStop(stop);
+
+
+            if(index === 0){
+
+                name += " 출발";
+
+            }else if(index === total - 1){
+
+                name += " 도착";
+            }
+
+
+            label.textContent = name;
+
+            canvas.appendChild(label);
+        }
+    );
+
+
+    /*
+       운행 중인 버스 전부 생성
+    */
+
+    const markers = new Map();
+
+
+    active.forEach(
+
+        (trip,index) => {
+
+            const marker =
+                document.createElement("button");
+
+            marker.type = "button";
+
+
+            marker.className = (
+
+                trip.kind === "support"
+
+                    ? "busMarker support"
+
+                    : "busMarker"
+            );
+
+
+            marker.innerHTML = `
+
+                🚌
+
+                <span class="markerNumber">
+
+                    ${index + 1}
+
+                </span>
+            `;
+
+
+            marker.title = (
+
+                `${trip.points[0].name} 출발 · ` +
+
+                getTripStatus(trip,now)
+            );
+
+            marker.setAttribute(
+
+                "aria-label",
+
+                marker.title
+            );
+
+            canvas.appendChild(marker);
+
+            markers.set(trip.id,marker);
+        }
+    );
+
+
+    viewport.appendChild(canvas);
+
+    track.appendChild(viewport);
+
+
+    const scrollHint =
+        document.createElement("div");
+
+    scrollHint.className =
+        "routeScrollHint";
+
+    scrollHint.textContent =
+        "← 좌우로 밀어 전체 정류장 확인 →";
+
+    track.appendChild(scrollHint);
+
+
+    /*
+       운행 중 버스 목록
+    */
+
+    if(active.length){
+
+        const busList =
+            document.createElement("div");
+
+        busList.className =
+            "activeBusList";
+
+
+        active.forEach(
+
+            (trip,index) => {
+
+                const row =
+                    document.createElement("div");
+
+                row.className =
+                    "activeBusRow";
+
+
+                const type = (
+
+                    trip.kind === "support"
+
+                        ? "외출 복귀"
+
+                        : trip.kind === "special"
+
+                            ? "특수 운행"
+
+                            : "일반 운행"
+                );
+
+
+                const first =
+                    trip.points[0];
+
+                const last =
+                    trip.points[
+                        trip.points.length - 1
+                    ];
+
+
+                row.innerHTML = `
+
+                    <div class="activeBusTop">
+
+                        <div class="activeBusType">
+
+                            🚌 ${index + 1} · ${type}
+
+                        </div>
+
+                        <div class="activeBusDeparture">
+
+                            ${formatClock(first.time)} 출발
+
+                        </div>
+
+                    </div>
+
+                    <div class="activeBusRoute">
+
+                        ${first.name} → ${last.name}
+
+                    </div>
+
+                    <div class="activeBusNext">
+
+                        ${getTripStatus(trip,now)}
+
+                    </div>
+
+                    <div class="progressBar">
+
+                        <div
+
+                            class="progressFill ${
+                                trip.kind === "support"
+                                    ? "support"
+                                    : ""
+                            }"
+
+                            style="width:${
+                                getTripProgress(trip,now)
+                            }%">
+
+                        </div>
+
+                    </div>
+                `;
+
+                busList.appendChild(row);
+            }
+        );
+
+        track.appendChild(busList);
+
+
+    }else{
+
+        /*
+           버스가 없을 때도 빈 노선만
+           보이지 않도록 다음 출발 표시
+        */
+
+        const next = state.trips
+
+            .filter(trip => (
+
+                trip.direction === direction &&
+
+                trip.points[0].time > now
+            ))
+
+            .sort(
+
+                (a,b) =>
+                    a.points[0].time -
+                    b.points[0].time
+            )[0];
+
+
+        const empty =
+            document.createElement("div");
+
+        empty.className = "routeEmpty";
+
+
+        empty.innerHTML = next
+
+            ? `
+
+                현재 운행 중인 버스가 없습니다.<br>
+
+                다음 출발:
+                <b>${formatClock(next.points[0].time)}</b>
+
+                ${next.points[0].name}
+            `
+
+            : `
+
+                현재 운행 중인 버스가 없습니다.<br>
+
+                오늘 남은 출발이 없습니다.
+            `;
+
+
+        track.appendChild(empty);
+    }
+
+
+    /*
+       스크롤 위치 저장
+    */
+
+    viewport.addEventListener(
+
+        "scroll",
+
+        () => {
+
+            state.routeScroll[direction] =
+                viewport.scrollLeft;
+        },
+
+        {passive:true}
+    );
+
+
+    state.mapViews.set(direction,{
+
+        route,
+
+        active,
+
+        canvas,
+
+        viewport,
+
+        width,
+
+        lineY,
+
+        markers
+    });
+
+
+    requestAnimationFrame(() => {
+
+        const saved =
+            state.routeScroll[direction];
+
+
+        if(Number.isFinite(saved)){
+
+            viewport.scrollLeft = saved;
+
+        }else if(active.length){
+
+            const position =
+                getTripPosition(
+                    active[0],
+                    now
+                );
+
+            const x = routeX(
+
+                position,
+                total,
+                width
+            );
+
+            viewport.scrollLeft = Math.max(
+
+                0,
+
+                x - viewport.clientWidth / 2
+            );
+        }
+    });
+
+
+    return track;
+}
+
+
+/* =========================================================
+   25. 겹치는 버스 아이콘 자동 분리
+========================================================= */
+
+function updateMapMarkers(now = Date.now()){
+
+    state.mapViews.forEach(view => {
+
+        const positions =
+            view.active.map(trip => {
+
+                const position =
+                    getTripPosition(
+                        trip,
+                        now
+                    );
+
+                const x = routeX(
+
+                    position,
+
+                    view.route.stops.length,
+
+                    view.width
+                );
+
+                return {
+
+                    trip,
+                    x
+                };
+            });
+
+
+        positions.sort(
+
+            (a,b) => a.x - b.x
+        );
+
+
+        /*
+           서로 가까운 아이콘은
+           다른 세로 레인에 배치
+        */
+
+        const lanes = [];
+
+
+        positions.forEach(item => {
+
+            let lane = lanes.findIndex(
+
+                previousX =>
+                    item.x - previousX >= 38
+            );
+
+
+            if(lane === -1){
+
+                lane = lanes.length;
+
+                lanes.push(item.x);
+
+            }else{
+
+                lanes[lane] = item.x;
+            }
+
+
+            const marker =
+                view.markers.get(
+                    item.trip.id
+                );
+
+            if(!marker){
+                return;
+            }
+
+            marker.style.left =
+                `${item.x}px`;
+
+
+            marker.style.top = (
+
+                view.lineY -
+
+                35 -
+
+                lane * 24
+
+            ) + "px";
+
+
+            marker.title =
+                getTripStatus(
+                    item.trip,
+                    now
+                );
+        });
+    });
+}
+
+
+/* =========================================================
+   26. 전체 노선도 렌더링
+========================================================= */
+
+function renderMap(now = Date.now()){
+
+    const active =
+        getActiveTrips(now);
+
+
+    const clockwise =
+        active.filter(
+
+            trip =>
+                trip.direction === "clockwise"
+        );
+
+
+    const counter =
+        active.filter(
+
+            trip =>
+                trip.direction ===
+                "counterClockwise"
+        );
+
+
+    const summary =
+        document.getElementById(
+            "mapSummary"
+        );
+
+
+    summary.innerHTML = active.length
+
+        ? `
+
+            현재 운행 중인 버스 <b>${active.length}대</b>
+
+            · 시계 ${clockwise.length}대
+
+            · 반시계 ${counter.length}대
+        `
+
+        : `
+
+            현재 운행 중인 버스가 없습니다.
+
+            아래 노선에서 다음 출발을 확인할 수 있습니다.
+        `;
+
+
+    const container =
+        document.getElementById(
+            "mapRoutes"
+        );
+
+    container.innerHTML = "";
+
+    state.mapViews = new Map();
+
+
+    const directions = (
+
+        state.mapFilter === "all"
+
+            ? [
+
+                "clockwise",
+
+                "counterClockwise"
+            ]
+
+            : [state.mapFilter]
+    );
+
+
+    directions.forEach(direction => {
+
+        const directionActive =
+            active.filter(
+
+                trip =>
+                    trip.direction === direction
+            );
+
+
+        container.appendChild(
+
+            createRouteTrack(
+
+                direction,
+
+                directionActive,
+
+                now
+            )
+        );
+    });
+
+
+    document
+        .querySelectorAll(".mapTab")
+        .forEach(button => {
+
+            button.classList.toggle(
+
+                "active",
+
+                button.dataset.filter ===
+                state.mapFilter
+            );
+        });
+
+
+    updateMapMarkers(now);
+}
+
+
+/* =========================================================
+   27. 오늘 시간표 표시
+========================================================= */
+
+function renderDayInfo(){
+
+    const day = state.day;
+
+    const badge =
+        document.getElementById(
+            "dayBadge"
+        );
+
+    badge.textContent = day.holiday
+
+        ? "휴무일 시간표"
+
+        : "평일 시간표";
+
+
+    badge.classList.toggle(
+
+        "holiday",
+
+        day.holiday
+    );
+
+
+    let text = day.holiday
+
+        ? "오늘은 휴무일 시간표를 사용합니다."
+
+        : "오늘은 평일 시간표를 사용합니다.";
+
+
+    if(
+        !HOLIDAY_YEARS.has(day.year)
+    ){
+
+        text += (
+
+            " 해당 연도의 공휴일 목록은 " +
+
+            "아직 등록되지 않았습니다."
+        );
+    }
+
+
+    document
+        .getElementById("dayText")
+        .textContent = text;
+}
+
+
+/* =========================================================
+   28. 데이터 갱신
+========================================================= */
+
+function refreshData(now){
+
+    const previousDay =
+        getDayInfo(-1,now);
+
+    const today =
+        getDayInfo(0,now);
+
+
+    const changedDay = (
+
+        !state.day ||
+
+        state.day.key !== today.key
+    );
+
+
+    state.day = today;
+
+
+    state.schedule = today.holiday
+
+        ? ROUTES.holiday
+
+        : ROUTES.weekday;
+
+
+    /*
+       전날 24:00 이후 버스와
+       오늘 버스를 함께 계산
+    */
+
+    state.trips = [
+
+        ...buildDayTrips(previousDay),
+
+        ...buildDayTrips(today)
+    ];
+
+
+    if(changedDay){
+
+        state.routeScroll = {};
+    }
+
+
+    renderDayInfo();
+
+    renderFavorites();
+
+    renderSelected();
+
+    renderSupportCard();
+
+    renderMap(now);
+
+
+    if(
+        document.activeElement ===
+        searchInput
+    ){
+
+        renderSearch();
+    }
+}
+
+
+/* =========================================================
+   29. 시계
+========================================================= */
 
 function updateClock(){
 
-    const now =
-        new Date();
+    const now = Date.now();
 
-    const todayKey =
-        dateKey(now);
+    const p = koreaParts(now);
 
 
-    /*
-       날짜가 바뀌면 전날·오늘 운행 캐시를
-       새로 구성한다.
-    */
+    document
+        .getElementById("clock")
+        .textContent = (
 
-    if(lastDateKey !== todayKey){
-
-        lastDateKey = todayKey;
-
-        lastMinuteKey = "";
-
-        dayRunsCache.clear();
-
-        eventCache.clear();
-
-        renderedRouteId = "";
-
-    }
+            `${p.hour}:${p.minute}:${p.second}`
+        );
 
 
-    const hour =
+    const day = getDayInfo(0,now);
 
-        String(now.getHours())
-
-            .padStart(2,"0");
-
-    const minute =
-
-        String(now.getMinutes())
-
-            .padStart(2,"0");
-
-    const second =
-
-        String(now.getSeconds())
-
-            .padStart(2,"0");
-
-
-    $("clock").textContent =
-
-        `${hour}:${minute}:${second}`;
-
-
-    const weekdays = [
+    const weekdayNames = [
 
         "일","월","화","수","목","금","토"
-
     ];
 
-    $("date").textContent =
 
-        `${now.getFullYear()}년 ` +
+    document
+        .getElementById("date")
+        .textContent = (
 
-        `${now.getMonth()+1}월 ` +
+            `${day.year}년 ` +
 
-        `${now.getDate()}일 ` +
+            `${Number(day.month)}월 ` +
 
-        `(${weekdays[now.getDay()]})`;
+            `${Number(day.day)}일 ` +
 
-
-    const holiday =
-        isHoliday(now);
-
-    $("dayBadge").textContent =
-
-        holiday
-
-            ? "휴무일 시간표"
-
-            : "평일 시간표";
+            `(${weekdayNames[day.weekday]})`
+        );
 
 
-    $("dayText").textContent =
+    const minuteKey = (
 
-        holiday
-
-            ? "오늘은 휴무일 시간표를 사용합니다."
-
-            : "오늘은 평일 시간표를 사용합니다.";
+        `${day.key}-${p.hour}-${p.minute}`
+    );
 
 
     /*
-       버스 시간 정보는 분이 바뀔 때만
-       다시 렌더링한다.
+       분이 바뀔 때만 전체 화면 갱신.
+       매초에는 버스 아이콘 위치만 이동.
     */
 
-    const minuteKey =
+    if(state.minuteKey !== minuteKey){
 
-        `${todayKey}-${hour}-${minute}`;
+        state.minuteKey = minuteKey;
 
-    if(lastMinuteKey !== minuteKey){
+        refreshData(now);
 
-        lastMinuteKey = minuteKey;
+    }else{
 
-        renderFavorites();
-
-        renderSelectedResults();
-
-        renderSupportBuses(now);
-
+        updateMapMarkers(now);
     }
-
-
-    /*
-       버스 위치만 매초 갱신한다.
-    */
-
-    updateRoute(now);
-
 }
 
 
 /* =========================================================
-   이벤트
+   30. 이벤트
 ========================================================= */
 
-$("search").addEventListener(
+searchInput.addEventListener(
 
     "focus",
 
-    renderStops
-
+    renderSearch
 );
 
-$("search").addEventListener(
+
+searchInput.addEventListener(
 
     "input",
 
-    renderStops
-
+    renderSearch
 );
 
 
-$("search").addEventListener(
+searchInput.addEventListener(
 
     "keydown",
 
@@ -3610,14 +3955,11 @@ $("search").addEventListener(
 
         if(event.key === "Escape"){
 
-            $("stopList").hidden = true;
+            stopList.hidden = true;
 
-            $("search").blur();
-
+            searchInput.blur();
         }
-
     }
-
 );
 
 
@@ -3627,44 +3969,39 @@ document.addEventListener(
 
     event => {
 
-        if(
-
-            !$("searchWrap").contains(
-                event.target
-            )
-
-        ){
-
-            $("stopList").hidden = true;
-
-        }
-
-    }
-
-);
-
-
-$("favoriteButton").addEventListener(
-
-    "click",
-
-    () => {
-
-        if(selectedStop){
-
-            toggleFavorite(
-                selectedStop
+        const wrap =
+            document.getElementById(
+                "searchWrap"
             );
 
+        if(!wrap.contains(event.target)){
+
+            stopList.hidden = true;
         }
-
     }
-
 );
 
 
-document.querySelectorAll(".routeTab")
+document
+    .getElementById("favoriteButton")
+    .addEventListener(
 
+        "click",
+
+        () => {
+
+            if(state.selectedStop){
+
+                toggleFavorite(
+                    state.selectedStop
+                );
+            }
+        }
+    );
+
+
+document
+    .querySelectorAll(".mapTab")
     .forEach(button => {
 
         button.addEventListener(
@@ -3673,52 +4010,14 @@ document.querySelectorAll(".routeTab")
 
             () => {
 
-                routeDirection =
+                state.mapFilter =
+                    button.dataset.filter;
 
-                    button.dataset.direction;
+                state.routeScroll = {};
 
-                renderedRouteId = "";
-
-
-                document
-
-                    .querySelectorAll(".routeTab")
-
-                    .forEach(tab => {
-
-                        const active =
-
-                            tab.dataset.direction ===
-
-                            routeDirection;
-
-                        tab.classList.toggle(
-
-                            "active",
-
-                            active
-
-                        );
-
-                        tab.setAttribute(
-
-                            "aria-pressed",
-
-                            String(active)
-
-                        );
-
-                    });
-
-
-                $("routeScroll").scrollLeft = 0;
-
-                updateRoute(new Date());
-
+                renderMap();
             }
-
         );
-
     });
 
 
@@ -3731,18 +4030,15 @@ document.addEventListener(
         if(!document.hidden){
 
             updateClock();
-
         }
-
     }
-
 );
 
 
 /* =========================================================
-   초기화
+   31. 초기 실행
 ========================================================= */
-renderSupportBus();
+
 updateClock();
 
 setInterval(
@@ -3750,11 +4046,9 @@ setInterval(
     updateClock,
 
     1000
-
 );
 
 </script>
 
 </body>
-
 </html>
